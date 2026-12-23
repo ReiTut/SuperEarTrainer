@@ -61,13 +61,14 @@ fun TrainerScreen(model: AppViewModel, session: Session) {
                     Spacer(Modifier.height(20.dp))
                     Prompt(session)
                     Spacer(Modifier.height(18.dp))
-                    PlayButton(model, 104.dp)
+                    // Slots and keys together need the room, or a small phone would have to scroll.
+                    PlayButton(model, if (sequence && question.keyboard) 72.dp else 104.dp)
                     Feedback(session, Modifier.heightIn(min = 84.dp).padding(vertical = 12.dp))
                     if (sequence) {
                         Slots(session)
                         Spacer(Modifier.height(16.dp))
                     }
-                    Answer(session, model.data.noteInput, onPick = model::pick)
+                    Answer(session, model.data.noteInput, if (sequence) 268.dp else 290.dp, model::pick)
                     Spacer(Modifier.height(12.dp))
                 }
             }
@@ -104,7 +105,7 @@ private fun WideContent(model: AppViewModel, session: Session, progress: Progres
         BoxWithConstraints(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopCenter) {
             val height = maxHeight
             Box(Modifier.verticalScroll(rememberScrollState())) {
-                Answer(session, model.data.noteInput, stringGapFor(height), model::pick)
+                Answer(session, model.data.noteInput, height, model::pick)
             }
         }
     }
@@ -123,12 +124,12 @@ private fun PlayButton(model: AppViewModel, size: Dp) {
 }
 
 @Composable
-private fun Answer(session: Session, noteInput: NoteInput, stringGap: Dp = STRING_GAP, onPick: (String) -> Unit) {
+private fun Answer(session: Session, noteInput: NoteInput, height: Dp, onPick: (String) -> Unit) {
     Column(Modifier.widthIn(max = 560.dp)) {
         when {
             !session.question.keyboard -> Options(session, onPick)
-            noteInput == NoteInput.GUITAR -> GuitarNeck(session, stringGap, onPick)
-            else -> Keyboard(session, onPick)
+            noteInput == NoteInput.GUITAR -> GuitarNeck(session, stringGapFor(height), onPick)
+            else -> Keyboard(session, height, onPick)
         }
     }
 }

@@ -9,19 +9,26 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import com.reitut.supereartrainer.design.LocalAnswerColors
-import com.reitut.supereartrainer.theory.PITCH_CLASSES
+import com.reitut.supereartrainer.exercises.HIGHEST_NOTE
+import com.reitut.supereartrainer.exercises.LOWEST_NOTE
+import com.reitut.supereartrainer.theory.noteName
 
 @Composable
 internal fun Slots(session: Session) {
     val colors = LocalAnswerColors.current
     val given = listOfNotNull(session.question.given)
     val answer = session.question.answer
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    // Eight slots, the longest melody, fit in one row on a phone 360 dp wide.
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         (given + answer.indices.map { session.picked.getOrNull(it) }).forEachIndexed { i, label ->
             val n = i - given.size
             val right = session.checked && n >= 0 && label == answer[n]
@@ -32,7 +39,7 @@ internal fun Slots(session: Session) {
                 else -> colors.wrongFill
             }
             Surface(color = color, shape = MaterialTheme.shapes.small, border = if (n == session.picked.size) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null) {
-                Box(Modifier.defaultMinSize(minWidth = 38.dp, minHeight = 46.dp).padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.defaultMinSize(minWidth = 36.dp, minHeight = 46.dp).padding(horizontal = 3.dp), contentAlignment = Alignment.Center) {
                     Text(label?.replace("/", "\n") ?: "", textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold,
                         style = MaterialTheme.typography.labelLarge,
                         modifier = Modifier.semantics { contentDescription = "Position ${i + 1}: ${label ?: "empty"}" })
@@ -85,17 +92,31 @@ internal fun Options(session: Session, onPick: (String) -> Unit) {
     }
 }
 
+/** One row of keys for each octave that has a choice, the highest on top. */
 @Composable
-internal fun Keyboard(session: Session, onPick: (String) -> Unit) {
-    val height = 190.dp
+internal fun Keyboard(session: Session, height: Dp, onPick: (String) -> Unit) {
+    val octaves = (HIGHEST_NOTE / 12 downTo LOWEST_NOTE / 12).map { it * 12 }
+        .filter { c -> (c until c + 12).any { noteName(it) in session.question.options } }
+    val gap = 6.dp
+    val row = ((height - gap * (octaves.size - 1)) / octaves.size).coerceIn(72.dp, 190.dp)
+    // Like the guitar neck, the keys have a fixed size, so very large text would not fit.
+    val density = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(1.2f))) {
+        Column(verticalArrangement = Arrangement.spacedBy(gap)) { octaves.forEach { Octave(session, it, row, onPick) } }
+    }
+}
+
+/** [c] is the MIDI number of the row's C. */
+@Composable
+private fun Octave(session: Session, c: Int, height: Dp, onPick: (String) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth().height(height)) {
         val white = maxWidth / 7
-        listOf(0, 2, 4, 5, 7, 9, 11).forEachIndexed { i, pc ->
-            Key(session, PITCH_CLASSES[pc], false, Modifier.offset(x = white * i).size(white, height).padding(horizontal = 1.5.dp), onPick)
+        listOf(0, 2, 4, 5, 7, 9, 11).forEachIndexed { i, step ->
+            Key(session, noteName(c + step), false, Modifier.offset(x = white * i).size(white, height).padding(horizontal = 1.5.dp), onPick)
         }
         val black = white * 0.68f
-        listOf(1 to 1, 3 to 2, 6 to 4, 8 to 5, 10 to 6).forEach { (pc, edge) ->
-            Key(session, PITCH_CLASSES[pc], true, Modifier.offset(x = white * edge - black / 2).size(black, height * 0.6f), onPick)
+        listOf(1 to 1, 3 to 2, 6 to 4, 8 to 5, 10 to 6).forEach { (step, edge) ->
+            Key(session, noteName(c + step), true, Modifier.offset(x = white * edge - black / 2).size(black, height * 0.6f), onPick)
         }
     }
 }

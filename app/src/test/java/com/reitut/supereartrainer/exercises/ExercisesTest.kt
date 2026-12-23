@@ -4,8 +4,8 @@ import com.reitut.supereartrainer.data.Progress
 import com.reitut.supereartrainer.data.Tally
 import com.reitut.supereartrainer.theory.CHORDS
 import com.reitut.supereartrainer.theory.INTERVALS
-import com.reitut.supereartrainer.theory.PITCH_CLASSES
 import com.reitut.supereartrainer.theory.SCALES
+import com.reitut.supereartrainer.theory.noteName
 import kotlin.random.Random
 import org.junit.Assert.*
 import org.junit.Test
@@ -31,7 +31,10 @@ class ExercisesTest {
     @Test fun everyOptionGetsAsked() {
         for (mode in Mode.entries) for (level in 1..LEVELS.size) {
             val all = questions(mode, level)
-            assertEquals("$mode $level", all.flatMap { it.options }.toSet(), all.flatMap { it.answer }.toSet())
+            // Exact notes move with each question, so compare them without the octave.
+            fun names(labels: List<String>) = labels.map { if (all[0].keyboard) it.filterNot(Char::isDigit) else it }.toSet()
+            assertEquals("$mode $level", names(all.flatMap { it.options }), names(all.flatMap { it.answer }))
+            if (mode == Mode.PITCH) assertEquals("$level", all[0].options.indices.toSet(), all.map { it.options.indexOf(it.answer[0]) }.toSet())
         }
     }
 
@@ -54,7 +57,7 @@ class ExercisesTest {
     /** Works the answer out again from the notes that will sound, not from how the question was built. */
     @Test fun theSoundMatchesTheAnswer() {
         for (level in 1..LEVELS.size) {
-            for (q in questions(Mode.PITCH, level)) assertEquals(q.answer[0], PITCH_CLASSES[q.notes.last().midi % 12])
+            for (q in questions(Mode.PITCH, level)) assertEquals(listOf(q.answer[0], q.reveal), List(2) { noteName(q.notes.last().midi) })
             for (q in questions(Mode.INTERVALS, level)) {
                 val size = kotlin.math.abs(q.notes[0].midi - q.notes[1].midi)
                 assertEquals(size, INTERVALS.first { it.name == q.answer[0] }.semitones[0])
@@ -91,8 +94,7 @@ class ExercisesTest {
             }
             for (q in questions(Mode.MELODY, level)) {
                 val tune = q.notes.takeLast(q.answer.size + 1).map { it.midi }
-                assertEquals(listOf(q.given!!) + q.answer, tune.map { PITCH_CLASSES[it % 12] })
-                assertEquals(q.firstNote, tune[0])
+                assertEquals(listOf(q.given!!) + q.answer, tune.map(::noteName))
                 assertEquals(level + 2, tune.size)
                 assertTrue("$q", tune.zipWithNext().all { (a, b) -> a != b })
             }
@@ -105,12 +107,11 @@ class ExercisesTest {
             val all = questions(Mode.PITCH, level)
             for (q in all) {
                 assertEquals(2, q.notes.size)
-                assertEquals(q.notes[0].midi, q.firstNote)
-                assertEquals("First note: ${PITCH_CLASSES[q.notes[0].midi % 12]}. Which note follows?", q.prompt)
+                assertEquals("After ${noteName(q.notes[0].midi)}, which note?", q.prompt)
             }
             assertEquals("every note can come first", 12, all.map { it.notes[0].midi % 12 }.toSet().size)
         }
-        assertTrue(questions(Mode.PITCH, 6).all { it.notes.size == 1 && it.firstNote == null && it.prompt == "Which note is this?" })
+        assertTrue(questions(Mode.PITCH, 6).all { it.notes.size == 1 && it.prompt == "Which note is this?" })
     }
 
     @Test fun fifteenInARowOffersTheNextLevel() {
