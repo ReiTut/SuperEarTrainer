@@ -12,3 +12,10 @@ These scripts made the files in `app/src/main/assets` and `app/src/test/resource
 - Two Salamander strings (A4 and D#2) waver, so `build.mjs` makes those notes from their neighbours.
 
 **Uses:** nothing in the app. **Used by:** nobody at run time; its output is committed.
+
+## Where the recordings come from
+
+Neither needs a credit in the app.
+
+- Guitar: [FSBS Electric Guitar Clean](https://freepats.zenvoid.org/ElectricGuitar/clean-electric-guitar.html) by FreePats, CC0.
+- Piano: Salamander Grand Piano V3 by Alexander Holm. It began as CC BY 3.0, which many copies still state, but [the author's page](https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/) says it has been public domain since 4 March 2022 (checked 2026-12-23).

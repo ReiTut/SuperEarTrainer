@@ -6,6 +6,20 @@ An Android ear trainer for playing by ear, improvising, judging pitch and transc
 
 Download the APK from the [latest release](https://github.com/ReiTut/SuperEarTrainer/releases/latest) and open it on a phone with Android 8.0 or newer. After that, the app finds new releases by itself.
 
+## Screens
+
+| Exercises | Pitch, on piano keys | Pitch, on a guitar neck | Chords |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/home.png" width="200" alt="List of the eight exercises with level and score"> | <img src="docs/screenshots/pitch-piano.png" width="200" alt="Pitch question answered on piano keys"> | <img src="docs/screenshots/pitch-guitar-neck.png" width="200" alt="Pitch question answered on a guitar neck, dark theme"> | <img src="docs/screenshots/chords.png" width="200" alt="Chord question answered correctly"> |
+
+| Progressions | Levels | Settings |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/progressions.png" width="200" alt="Chord progression question, dark theme"> | <img src="docs/screenshots/levels.png" width="200" alt="Picker with the six levels"> | <img src="docs/screenshots/settings.png" width="200" alt="Settings, dark theme"> |
+
+Transcription with the phone on its side:
+
+<img src="docs/screenshots/transcription-landscape.png" width="640" alt="Transcription question with the guitar neck, in landscape">
+
 ## Training
 
 | Exercise | What you do |
@@ -31,10 +45,6 @@ Every note from E2 to C6 is a real recording, retuned to equal temperament (A4 =
 - `AudioTest` measures the files again with a third detector on every build, and checks mixed melodies, chords and detuned notes.
 - `TheoryTest` compares every interval, chord and scale, in every key, with answers from the independent [tonal](https://github.com/tonaljs/tonal) library.
 
-## Code
-
-Each folder has a `FOLDER.md` that explains it. Start with [FOLDER.md](FOLDER.md).
-
 ## Build
 
 Open the folder in Android Studio, or run:
@@ -49,8 +59,3 @@ To publish an update, raise `versionCode` and `versionName` in `app/build.gradle
 
 - `SuperEarTrainer-1.0.2.apk`
 - `SuperEarTrainer-1.0.2.apk.sha256`, made with `sha256sum SuperEarTrainer-1.0.2.apk > SuperEarTrainer-1.0.2.apk.sha256`
-
-## Sound credits
-
-- Piano: [Salamander Grand Piano V3](https://github.com/sfzinstruments/SalamanderGrandPiano) by Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Trimmed, mixed to mono and retuned.
-- Electric guitar: [FSBS Electric Guitar Clean](https://freepats.zenvoid.org/ElectricGuitar/clean-electric-guitar.html) by FreePats, CC0.
