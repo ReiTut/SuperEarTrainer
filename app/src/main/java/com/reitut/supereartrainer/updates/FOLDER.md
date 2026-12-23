@@ -8,4 +8,4 @@ The only code that uses the internet.
 A release needs a tag such as `v1.0.1`, higher than the installed version, and the two files named in the main `README.md`, signed with the same key.
 
 **Uses:** only `App`, to reach the `Updater`. **Used by:** the root, `home` (banner), `settings`.
-**Tests:** `--tests "*.updates.*"` checks version comparison. For a full test, build with `-PtestVersion=0.9.0`, install it and update from the app.
+**Tests:** `--tests "*.updates.*"` checks version comparison. For a full test, build with `-PtestVersion=0.9.0`, install it and update from the app. Do it twice, refusing the first time after allowing installs: the second attempt must open a new confirmation.

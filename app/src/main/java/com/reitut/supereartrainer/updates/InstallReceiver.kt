@@ -14,7 +14,8 @@ class InstallReceiver : BroadcastReceiver() {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                 @Suppress("DEPRECATION")
                 val confirm = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT) ?: return
-                context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                // Without CLEAR_TASK, Android shows the screens left by an earlier attempt instead of this one.
+                context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
             }
             PackageInstaller.STATUS_FAILURE_ABORTED -> state.value = UpdateState.Failed("The update was cancelled.")
             else -> state.value = UpdateState.Failed("Android could not install the update.")
