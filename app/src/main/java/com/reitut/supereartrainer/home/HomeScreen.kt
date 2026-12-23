@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.reitut.supereartrainer.R
@@ -72,7 +71,7 @@ private fun ModeCard(mode: Mode, progress: Progress, onClick: () -> Unit) {
         Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Surface(Modifier.size(52.dp), shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.primaryContainer) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text(mode.glyph, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Icon(painterResource(mode.icon), null, Modifier.size(30.dp))
                 }
             }
             Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
@@ -87,4 +86,15 @@ private fun ModeCard(mode: Mode, progress: Progress, onClick: () -> Unit) {
             }
         }
     }
+}
+
+private val Mode.icon get() = when (this) {
+    Mode.PITCH -> R.drawable.ic_pitch
+    Mode.INTERVALS -> R.drawable.ic_intervals
+    Mode.CHORDS -> R.drawable.ic_chords
+    Mode.SCALES -> R.drawable.ic_scales
+    Mode.DEGREES -> R.drawable.ic_play_by_ear
+    Mode.PROGRESSIONS -> R.drawable.ic_progressions
+    Mode.MELODY -> R.drawable.ic_transcription
+    Mode.TUNING -> R.drawable.ic_tuning
 }
