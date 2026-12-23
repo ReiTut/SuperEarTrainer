@@ -43,7 +43,10 @@ gradlew testDebugUnitTest assembleDebug
 
 A release build is signed only when `~/.android/supereartrainer/signing.properties` exists. Every release must use the same key, or installed copies cannot update.
 
-To publish an update, raise `versionCode` and `versionName` in `app/build.gradle.kts`, build `assembleRelease`, and attach the APK to a GitHub release tagged `v` plus the version name, such as `v1.0.1`.
+To publish an update, raise `versionCode` and `versionName` in `app/build.gradle.kts` and build `assembleRelease`. Then create a GitHub release tagged `v` plus the version name, with two files whose names must match the version:
+
+- `SuperEarTrainer-1.0.2.apk`
+- `SuperEarTrainer-1.0.2.apk.sha256`, made with `sha256sum SuperEarTrainer-1.0.2.apk > SuperEarTrainer-1.0.2.apk.sha256`
 
 ## Sound credits
 

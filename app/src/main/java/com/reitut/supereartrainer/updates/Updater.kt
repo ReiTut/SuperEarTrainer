@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.os.Build
+import android.util.Log
 import com.reitut.supereartrainer.BuildConfig
 import java.io.File
 import java.io.IOException
@@ -15,10 +16,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
 
-private const val LATEST = "https://api.github.com/repos/ReiTut/SuperEarTrainer/releases/latest"
+private const val TAG = "Updater"
+private const val RELEASES = "https://github.com/ReiTut/SuperEarTrainer/releases"
 
 sealed interface UpdateState {
     data object Idle : UpdateState
@@ -29,12 +29,6 @@ sealed interface UpdateState {
     data object Installing : UpdateState
     data class Failed(val message: String) : UpdateState
 }
-
-@Serializable
-private data class Release(val tag_name: String, val assets: List<Asset>)
-
-@Serializable
-private data class Asset(val name: String, val browser_download_url: String, val size: Long, val digest: String? = null)
 
 /** Compares versions such as "v1.2.0". Anything that is not a version counts as not newer. */
 fun isNewer(candidate: String, current: String): Boolean {
@@ -52,7 +46,6 @@ fun isNewer(candidate: String, current: String): Boolean {
 class Updater(private val context: Context) {
     val state = MutableStateFlow<UpdateState>(UpdateState.Idle)
     private val folder = File(context.cacheDir, "update")
-    private val json = Json { ignoreUnknownKeys = true }
 
     suspend fun check() {
         val busy = state.value
@@ -64,31 +57,31 @@ class Updater(private val context: Context) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: IOException) {
-                UpdateState.Failed("Could not check for updates. Check your connection.")
-            } catch (e: IllegalArgumentException) {
-                UpdateState.Failed("GitHub sent an answer the app could not read.")
+                Log.w(TAG, "update check failed", e)
+                UpdateState.Failed("Could not check for updates. Try again later.")
             }
         }
     }
 
     private fun fetch(): UpdateState {
         folder.deleteRecursively()
-        val connection = open(LATEST)
-        if (connection.responseCode == 404) return UpdateState.UpToDate // no release published yet
-        val release = json.decodeFromString<Release>(connection.body().use { it.readBytes().decodeToString() })
-        if (!isNewer(release.tag_name, BuildConfig.VERSION_NAME)) return UpdateState.UpToDate
-        val version = release.tag_name.removePrefix("v")
-        val asset = release.assets.firstOrNull { it.name.endsWith(".apk") }
-            ?: return UpdateState.Failed("Version $version has no app file yet.")
-        val expected = asset.digest?.removePrefix("sha256:")
-            ?: return UpdateState.Failed("Version $version could not be verified.")
+        // The release page redirects to its newest tag. GitHub's API would limit users who share an IP address.
+        val page = open("$RELEASES/latest").apply { instanceFollowRedirects = false }
+        if (page.responseCode != 302) throw IOException("HTTP ${page.responseCode}")
+        val tag = page.getHeaderField("Location").orEmpty().substringAfter("/releases/tag/", "")
+        if (!isNewer(tag, BuildConfig.VERSION_NAME)) return UpdateState.UpToDate
+        val version = tag.removePrefix("v")
+        val url = "$RELEASES/download/$tag/SuperEarTrainer-$version.apk"
+        val expected = open("$url.sha256").body().use { it.readBytes().decodeToString() }.trim().substringBefore(' ')
 
         folder.mkdirs()
         val apk = File(folder, "update.apk")
         val hash = MessageDigest.getInstance("SHA-256")
         state.value = UpdateState.Downloading(version, 0)
-        open(asset.browser_download_url).body().use { input ->
+        val download = open(url)
+        download.body().use { input ->
             apk.outputStream().use { output ->
+                val total = download.contentLengthLong.coerceAtLeast(1)
                 val buffer = ByteArray(64 * 1024)
                 var done = 0L
                 while (true) {
@@ -97,7 +90,7 @@ class Updater(private val context: Context) {
                     output.write(buffer, 0, n)
                     hash.update(buffer, 0, n)
                     done += n
-                    state.value = UpdateState.Downloading(version, (done * 100 / asset.size.coerceAtLeast(1)).toInt().coerceAtMost(100))
+                    state.value = UpdateState.Downloading(version, (done * 100 / total).toInt().coerceAtMost(100))
                 }
             }
         }
@@ -135,6 +128,7 @@ class Updater(private val context: Context) {
                 session.commit(result.intentSender)
             }
         } catch (e: IOException) {
+            Log.w(TAG, "install failed", e)
             state.value = UpdateState.Failed("The update could not be installed.")
         }
     }
