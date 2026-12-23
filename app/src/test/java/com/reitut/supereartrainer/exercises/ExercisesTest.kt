@@ -98,6 +98,19 @@ class ExercisesTest {
         }
     }
 
+    /** The screen names the first note, so that name must be what plays, and it must vary. */
+    @Test fun pitchNamesTheFirstNoteItPlays() {
+        for (level in 1..5) {
+            val all = questions(Mode.PITCH, level)
+            for (q in all) {
+                assertEquals(2, q.notes.size)
+                assertEquals("First note: ${PITCH_CLASSES[q.notes[0].midi % 12]}. Which note follows?", q.prompt)
+            }
+            assertEquals("every note can come first", 12, all.map { it.notes[0].midi % 12 }.toSet().size)
+        }
+        assertTrue(questions(Mode.PITCH, 6).all { it.notes.size == 1 && it.prompt == "Which note is this?" })
+    }
+
     @Test fun fifteenInARowOffersTheNextLevel() {
         var p = Progress()
         repeat(14) { p = p.answered(true); assertFalse(p.earnedLevelUp) }

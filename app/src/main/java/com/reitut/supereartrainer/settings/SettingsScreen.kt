@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.reitut.supereartrainer.BuildConfig
 import com.reitut.supereartrainer.R
 import com.reitut.supereartrainer.audio.Instrument
+import com.reitut.supereartrainer.data.NoteInput
 import com.reitut.supereartrainer.data.ThemeChoice
 import com.reitut.supereartrainer.design.messageHost
 import com.reitut.supereartrainer.updates.UpdateState
@@ -52,7 +53,8 @@ fun SettingsScreen(model: AppViewModel) {
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Group("Theme") { Choice(ThemeChoice.entries, data.theme, { it.title }) { model.change(data.copy(theme = it)) } }
-            Group("Instrument") { Choice(Instrument.entries, data.instrument, { it.title }) { model.change(data.copy(instrument = it)) } }
+            Group("Instrument you hear") { Choice(Instrument.entries, data.instrument, { it.title }) { model.change(data.copy(instrument = it)) } }
+            Group("Answer notes on") { Choice(NoteInput.entries, data.noteInput, { it.title }) { model.change(data.copy(noteInput = it)) } }
             Group("Backup") {
                 Text("Save your levels, streaks, scores and settings to a file, or restore them from one.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

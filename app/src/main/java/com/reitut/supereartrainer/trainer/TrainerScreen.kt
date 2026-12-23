@@ -16,6 +16,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.reitut.supereartrainer.R
 import com.reitut.supereartrainer.Session
+import com.reitut.supereartrainer.data.NoteInput
 import com.reitut.supereartrainer.data.Progress
 import com.reitut.supereartrainer.design.LocalAnswerColors
 import com.reitut.supereartrainer.design.messageHost
@@ -65,12 +66,12 @@ fun TrainerScreen(model: AppViewModel, session: Session) {
             if (maxWidth > maxHeight) {
                 Row(scroll.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { Listen(model, session, progress) }
-                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { Answer(session, model::pick) }
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { Answer(session, model.data.noteInput, model::pick) }
                 }
             } else {
                 Column(scroll.padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Listen(model, session, progress)
-                    Answer(session, model::pick)
+                    Answer(session, model.data.noteInput, model::pick)
                 }
             }
         }
@@ -99,13 +100,17 @@ private fun Listen(model: AppViewModel, session: Session, progress: Progress) {
 }
 
 @Composable
-private fun Answer(session: Session, onPick: (String) -> Unit) {
+private fun Answer(session: Session, noteInput: NoteInput, onPick: (String) -> Unit) {
     if (session.question.answer.size > 1) {
         Slots(session)
         Spacer(Modifier.height(16.dp))
     }
     Column(Modifier.widthIn(max = 560.dp)) {
-        if (session.question.keyboard) Keyboard(session, onPick) else Options(session, onPick)
+        when {
+            !session.question.keyboard -> Options(session, onPick)
+            noteInput == NoteInput.GUITAR -> GuitarNeck(session, onPick)
+            else -> Keyboard(session, onPick)
+        }
     }
     Spacer(Modifier.height(12.dp))
 }

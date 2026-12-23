@@ -10,22 +10,25 @@ import com.reitut.supereartrainer.theory.spellAll
 import kotlin.random.Random
 
 internal fun pitch(level: Int, r: Random): Question {
-    val classes = when (level) {
+    // The first note can be any note. The choices move with it, so a level is equally hard from every start.
+    val first = (48..72).random(r)
+    val steps = when (level) {
         1 -> listOf(0, 4, 7)
         2 -> listOf(0, 2, 4, 5, 7)
         3 -> listOf(0, 2, 4, 5, 7, 9, 11)
         else -> (0..11).toList()
     }
-    // Up to Advanced the reference C moves between octaves and the note stays in the octave above it.
-    val c = if (level <= 4) listOf(48, 60, 72).random(r) else 60
-    val range = when (level) { 5 -> 48..83; 6 -> LOWEST_NOTE..HIGHEST_NOTE; else -> c..c + 11 }
-    val note = range.filter { it % 12 in classes }.random(r)
-    val reference = level < 6
+    val note = when (level) {
+        5 -> (48..83).random(r)
+        6 -> (LOWEST_NOTE..HIGHEST_NOTE).random(r)
+        else -> first + steps.random(r)
+    }
+    val compare = level < 6
     return Question(
-        prompt = if (reference) "You hear C first. Which note follows?" else "Which note is this?",
-        options = classes.map { PITCH_CLASSES[it] },
+        prompt = if (compare) "First note: ${PITCH_CLASSES[first % 12]}. Which note follows?" else "Which note is this?",
+        options = steps.map { PITCH_CLASSES[(first + it) % 12] },
         answer = listOf(PITCH_CLASSES[note % 12]),
-        notes = if (reference) listOf(Note(c, 0.0, 0.9), Note(note, 1.3, 1.8)) else listOf(Note(note, 0.0, 2.0)),
+        notes = if (compare) listOf(Note(first, 0.0, 0.9), Note(note, 1.3, 1.8)) else listOf(Note(note, 0.0, 2.0)),
         reveal = noteName(note),
         keyboard = true,
     )

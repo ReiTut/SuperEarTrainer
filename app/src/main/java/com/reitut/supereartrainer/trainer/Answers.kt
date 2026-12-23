@@ -42,16 +42,16 @@ internal fun Slots(session: Session) {
     }
 }
 
-private enum class Mark { NONE, RIGHT, WRONG }
+internal enum class Mark { NONE, RIGHT, WRONG }
 
-private fun Session.mark(option: String) = when {
+internal fun Session.mark(option: String) = when {
     !checked || question.answer.size > 1 -> Mark.NONE
     option == question.answer[0] -> Mark.RIGHT
     option == picked[0] -> Mark.WRONG
     else -> Mark.NONE
 }
 
-private fun Modifier.describe(mark: Mark) = semantics {
+internal fun Modifier.describe(mark: Mark) = semantics {
     if (mark != Mark.NONE) stateDescription = if (mark == Mark.RIGHT) "Right answer" else "Your answer, wrong"
 }
 

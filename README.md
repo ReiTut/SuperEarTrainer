@@ -19,6 +19,8 @@ Download the APK from the [latest release](https://github.com/ReiTut/SuperEarTra
 | Transcription | Enter the melody you hear |
 | Tuning | Judge whether a note is flat or sharp |
 
+In Pitch and Transcription you answer on piano keys or on a guitar neck; choose in Settings.
+
 Each exercise has six levels, from Beginner to Professional. A level never ends: questions are made up as you play. You can change level at any time, and after 15 right answers in a row the app offers the next one.
 
 ## How the sounds are checked
