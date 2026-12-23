@@ -3,7 +3,7 @@
 The only code that uses the internet.
 
 - `Updater.kt`: reads the newest version from the release page, downloads its APK, checks it against the `.sha256` file beside it and hands it to Android. It avoids GitHub's API, which limits requests per IP address. `UpdateState` is what the screens show.
-- `InstallReceiver.kt`: hears from Android whether the install worked or needs the user to confirm.
+- `InstallReceiver.kt`: opens the confirmation screen Android asks for on every update, and hears whether the install worked. The app does not ask to skip that screen, because that may add to Play Protect's suspicion of it.
 
 A release needs a tag such as `v1.0.1`, higher than the installed version, and the two files named in the main `README.md`, signed with the same key.
 

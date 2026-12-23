@@ -117,7 +117,6 @@ class Updater(private val context: Context) {
             val installer = context.packageManager.packageInstaller
             val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
             params.setAppPackageName(context.packageName)
-            if (Build.VERSION.SDK_INT >= 31) params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
             installer.openSession(installer.createSession(params)).use { session ->
                 session.openWrite("app", 0, ready.apk.length()).use { out ->
                     ready.apk.inputStream().use { it.copyTo(out) }

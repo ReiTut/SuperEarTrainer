@@ -2,9 +2,9 @@
 
 The question screen, the same for all eight exercises.
 
-- `TrainerScreen.kt`: layout, streak bar, play button, feedback, the bottom buttons and the "move up?" dialog.
+- `TrainerScreen.kt`: the portrait layout and `WideContent` for a phone on its side, streak bar, play button, feedback, the bottom buttons and the "move up?" dialog.
 - `Answers.kt`: the ways to answer: option buttons, piano keyboard, and the slots for answers with several parts.
-- `GuitarNeck.kt`: the guitar neck, used instead of the piano when `AppData.noteInput` says so. Standard tuning, 12 frets.
+- `GuitarNeck.kt`: the guitar neck, used instead of the piano when `AppData.noteInput` says so. Standard tuning. It shows one section of five frets, chosen by `sectionStart` from the first note and never from the answer, which would be a hint.
 - `LevelSheet.kt`: the level picker.
 
 The screen draws whatever the `Question` says (`keyboard`, `given`, number of answers), so a new exercise normally needs no change here.

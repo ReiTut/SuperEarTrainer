@@ -13,6 +13,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.reitut.supereartrainer.R
 import com.reitut.supereartrainer.Session
@@ -33,45 +34,41 @@ fun TrainerScreen(model: AppViewModel, session: Session) {
     var pickLevel by rememberSaveable { mutableStateOf(false) }
     val host = messageHost(model.message) { model.message = null }
 
-    Scaffold(
-        snackbarHost = { SnackbarHost(host) },
-        topBar = {
-            TopAppBar(
-                title = { Text(mode.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = { IconButton(model::close) { Icon(painterResource(R.drawable.ic_back), "Back") } },
-                actions = {
-                    FilledTonalButton({ pickLevel = true }, Modifier.padding(end = 12.dp), shape = MaterialTheme.shapes.medium) {
-                        Text(LEVELS[progress.level - 1], Modifier.clearAndSetSemantics { contentDescription = "Level: ${LEVELS[progress.level - 1]}. Change level" })
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val wide = maxWidth > maxHeight
+        Scaffold(
+            snackbarHost = { SnackbarHost(host) },
+            topBar = {
+                TopAppBar(
+                    title = { Text(mode.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    navigationIcon = { IconButton(model::close) { Icon(painterResource(R.drawable.ic_back), "Back") } },
+                    actions = {
+                        FilledTonalButton({ pickLevel = true }, Modifier.padding(end = 12.dp), shape = MaterialTheme.shapes.medium) {
+                            Text(LEVELS[progress.level - 1], Modifier.clearAndSetSemantics { contentDescription = "Level: ${LEVELS[progress.level - 1]}. Change level" })
+                        }
+                    },
+                    expandedHeight = if (wide) 48.dp else TopAppBarDefaults.TopAppBarExpandedHeight,
+                )
+            },
+            bottomBar = {
+                if (!wide) Buttons(model, session, 54.dp, Modifier.navigationBarsPadding().padding(20.dp, 8.dp, 20.dp, 16.dp))
+            },
+        ) { padding ->
+            val content = Modifier.padding(padding).fillMaxSize().padding(horizontal = 20.dp)
+            if (wide) WideContent(model, session, progress, content) else {
+                Column(content.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+                    StreakBar(progress)
+                    Spacer(Modifier.height(20.dp))
+                    Prompt(session)
+                    Spacer(Modifier.height(18.dp))
+                    PlayButton(model, 104.dp)
+                    Feedback(session, Modifier.heightIn(min = 84.dp).padding(vertical = 12.dp))
+                    if (sequence) {
+                        Slots(session)
+                        Spacer(Modifier.height(16.dp))
                     }
-                },
-            )
-        },
-        bottomBar = {
-            Row(
-                Modifier.fillMaxWidth().navigationBarsPadding().padding(20.dp, 8.dp, 20.dp, 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-            ) {
-                val button = Modifier.weight(1f).heightIn(min = 54.dp)
-                if (sequence && !session.checked) {
-                    OutlinedButton(model::undo, button, enabled = session.picked.isNotEmpty(), shape = MaterialTheme.shapes.medium) { Text("Undo") }
-                    Button(model::check, button, enabled = session.complete, shape = MaterialTheme.shapes.medium) { Text("Check") }
-                } else {
-                    Button(model::next, button, enabled = session.checked, shape = MaterialTheme.shapes.medium) { Text("Next") }
-                }
-            }
-        },
-    ) { padding ->
-        BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
-            val scroll = Modifier.verticalScroll(rememberScrollState())
-            if (maxWidth > maxHeight) {
-                Row(scroll.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { Listen(model, session, progress) }
-                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { Answer(session, model.data.noteInput, model::pick) }
-                }
-            } else {
-                Column(scroll.padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Listen(model, session, progress)
-                    Answer(session, model.data.noteInput, model::pick)
+                    Answer(session, model.data.noteInput, onPick = model::pick)
+                    Spacer(Modifier.height(12.dp))
                 }
             }
         }
@@ -87,32 +84,66 @@ fun TrainerScreen(model: AppViewModel, session: Session) {
     )
 }
 
+/** Phone on its side: the question and buttons on the left, so the answers get the full height on the right. */
 @Composable
-private fun Listen(model: AppViewModel, session: Session, progress: Progress) {
-    StreakBar(progress)
-    Spacer(Modifier.height(20.dp))
-    Text(session.question.prompt, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
-    Spacer(Modifier.height(18.dp))
-    Surface(model::replay, Modifier.size(104.dp), shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.primary) {
-        Box(contentAlignment = Alignment.Center) { Icon(painterResource(R.drawable.ic_play), "Play again", Modifier.size(46.dp)) }
+private fun WideContent(model: AppViewModel, session: Session, progress: Progress, modifier: Modifier) {
+    val sequence = session.question.answer.size > 1
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+        Column(Modifier.weight(1f).fillMaxHeight()) {
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+                StreakBar(progress)
+                Row(Modifier.padding(vertical = 8.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+                    PlayButton(model, 72.dp)
+                    // With slots there is no room below, so the result takes the place of the instruction.
+                    if (sequence && session.checked) Feedback(session, Modifier.weight(1f)) else Prompt(session, Modifier.weight(1f))
+                }
+                if (sequence) Slots(session) else Feedback(session, Modifier.padding(vertical = 4.dp))
+            }
+            Buttons(model, session, 48.dp, Modifier.padding(vertical = 4.dp))
+        }
+        BoxWithConstraints(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopCenter) {
+            val height = maxHeight
+            Box(Modifier.verticalScroll(rememberScrollState())) {
+                Answer(session, model.data.noteInput, stringGapFor(height), model::pick)
+            }
+        }
     }
-    Feedback(session)
 }
 
 @Composable
-private fun Answer(session: Session, noteInput: NoteInput, onPick: (String) -> Unit) {
-    if (session.question.answer.size > 1) {
-        Slots(session)
-        Spacer(Modifier.height(16.dp))
+private fun Prompt(session: Session, modifier: Modifier = Modifier) {
+    Text(session.question.prompt, modifier, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+}
+
+@Composable
+private fun PlayButton(model: AppViewModel, size: Dp) {
+    Surface(model::replay, Modifier.size(size), shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.primary) {
+        Box(contentAlignment = Alignment.Center) { Icon(painterResource(R.drawable.ic_play), "Play again", Modifier.size(size * 0.44f)) }
     }
+}
+
+@Composable
+private fun Answer(session: Session, noteInput: NoteInput, stringGap: Dp = STRING_GAP, onPick: (String) -> Unit) {
     Column(Modifier.widthIn(max = 560.dp)) {
         when {
             !session.question.keyboard -> Options(session, onPick)
-            noteInput == NoteInput.GUITAR -> GuitarNeck(session, onPick)
+            noteInput == NoteInput.GUITAR -> GuitarNeck(session, stringGap, onPick)
             else -> Keyboard(session, onPick)
         }
     }
-    Spacer(Modifier.height(12.dp))
+}
+
+@Composable
+private fun Buttons(model: AppViewModel, session: Session, height: Dp, modifier: Modifier) {
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        val button = Modifier.weight(1f).heightIn(min = height)
+        if (session.question.answer.size > 1 && !session.checked) {
+            OutlinedButton(model::undo, button, enabled = session.picked.isNotEmpty(), shape = MaterialTheme.shapes.medium) { Text("Undo") }
+            Button(model::check, button, enabled = session.complete, shape = MaterialTheme.shapes.medium) { Text("Check") }
+        } else {
+            Button(model::next, button, enabled = session.checked, shape = MaterialTheme.shapes.medium) { Text("Next") }
+        }
+    }
 }
 
 @Composable
@@ -129,12 +160,12 @@ private fun StreakBar(progress: Progress) {
     }
 }
 
-/** Keeps its height before and after answering, so the buttons below never jump. */
+/** Portrait passes a minimum height, so the answers below never jump. */
 @Composable
-private fun Feedback(session: Session) {
+private fun Feedback(session: Session, modifier: Modifier) {
     val colors = LocalAnswerColors.current
     Column(
-        Modifier.fillMaxWidth().heightIn(min = 84.dp).padding(vertical = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
+        modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
     ) {
         if (session.checked) {

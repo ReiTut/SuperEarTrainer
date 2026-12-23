@@ -93,14 +93,6 @@ fun SettingsScreen(model: AppViewModel) {
                     Modifier.fillMaxWidth().heightIn(min = 50.dp), enabled = !busy, shape = MaterialTheme.shapes.medium,
                 ) { Text(if (ready != null) "Install update" else "Check now") }
             }
-            Group("Sound credits") {
-                Text(
-                    "Piano: Salamander Grand Piano V3 by Alexander Holm, a Yamaha C5, licensed under Creative Commons Attribution 3.0 " +
-                        "(creativecommons.org/licenses/by/3.0). Trimmed, mixed to mono and retuned for this app.\n\n" +
-                        "Electric guitar: FSBS Electric Guitar Clean by FreePats, a Fender guitar, public domain (CC0).",
-                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
         }
     }
 

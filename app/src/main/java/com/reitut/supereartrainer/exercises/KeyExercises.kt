@@ -113,5 +113,6 @@ internal fun melody(level: Int, r: Random): Question {
         reveal = "The melody was ${labels.joinToString("  ")}",
         given = labels.first(),
         keyboard = true,
+        firstNote = midis.first(),
     )
 }

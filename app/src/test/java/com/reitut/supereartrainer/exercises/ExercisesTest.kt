@@ -92,6 +92,7 @@ class ExercisesTest {
             for (q in questions(Mode.MELODY, level)) {
                 val tune = q.notes.takeLast(q.answer.size + 1).map { it.midi }
                 assertEquals(listOf(q.given!!) + q.answer, tune.map { PITCH_CLASSES[it % 12] })
+                assertEquals(q.firstNote, tune[0])
                 assertEquals(level + 2, tune.size)
                 assertTrue("$q", tune.zipWithNext().all { (a, b) -> a != b })
             }
@@ -104,11 +105,12 @@ class ExercisesTest {
             val all = questions(Mode.PITCH, level)
             for (q in all) {
                 assertEquals(2, q.notes.size)
+                assertEquals(q.notes[0].midi, q.firstNote)
                 assertEquals("First note: ${PITCH_CLASSES[q.notes[0].midi % 12]}. Which note follows?", q.prompt)
             }
             assertEquals("every note can come first", 12, all.map { it.notes[0].midi % 12 }.toSet().size)
         }
-        assertTrue(questions(Mode.PITCH, 6).all { it.notes.size == 1 && it.prompt == "Which note is this?" })
+        assertTrue(questions(Mode.PITCH, 6).all { it.notes.size == 1 && it.firstNote == null && it.prompt == "Which note is this?" })
     }
 
     @Test fun fifteenInARowOffersTheNextLevel() {

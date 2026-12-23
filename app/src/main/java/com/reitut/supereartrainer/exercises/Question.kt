@@ -19,6 +19,8 @@ data class Question(
     /** First item of a sequence, shown up front. */
     val given: String? = null,
     val keyboard: Boolean = false,
+    /** MIDI number of the first note, when the screen names it. Shows where on the guitar neck to look. */
+    val firstNote: Int? = null,
 )
 
 fun newQuestion(mode: Mode, level: Int, previous: Question? = null, random: Random = Random): Question {
