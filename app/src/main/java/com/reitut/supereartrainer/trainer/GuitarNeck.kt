@@ -1,8 +1,6 @@
 package com.reitut.supereartrainer.trainer
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -19,6 +17,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import com.reitut.supereartrainer.Session
 import com.reitut.supereartrainer.design.LocalAnswerColors
@@ -26,33 +26,48 @@ import com.reitut.supereartrainer.theory.PITCH_CLASSES
 
 /** Open strings in standard tuning as MIDI notes, from string 1 (high E, drawn on top) to string 6 (low E). */
 internal val OPEN_STRINGS = listOf(64, 59, 55, 50, 45, 40)
-internal const val FRETS = 12
+/** Any five neighbouring frets hold all twelve notes, so five are enough to answer on. */
+internal const val FRETS_SHOWN = 5
+
+/** First fret of the section that holds [firstNote]: 0 (open strings), 5, 10 or 15. */
+internal fun sectionStart(firstNote: Int?): Int {
+    val fret = (firstNote ?: 0) - OPEN_STRINGS[0]
+    return if (fret < 0) 0 else fret / FRETS_SHOWN * FRETS_SHOWN
+}
 
 /** [string] is 0 for the high E; [fret] is 0 for the open string. */
 internal fun neckNote(string: Int, fret: Int) = PITCH_CLASSES[(OPEN_STRINGS[string] + fret) % 12]
 
-private val FRET_WIDTH = 56.dp
-private val STRING_GAP = 44.dp
+internal val STRING_GAP = 44.dp
+private val FRET_NUMBERS = 26.dp
 
-/** Six strings and twelve frets, scrolling sideways. A note counts wherever on the neck it is tapped. */
+/** String spacing that fits the whole neck in [height], but never too small to tap. */
+internal fun stringGapFor(height: Dp) = ((height - FRET_NUMBERS) / OPEN_STRINGS.size).coerceIn(30.dp, STRING_GAP)
+
+/** The five frets around the first note, as wide as the screen. A note counts on any string. */
 @Composable
-internal fun GuitarNeck(session: Session, onPick: (String) -> Unit) {
+internal fun GuitarNeck(session: Session, stringGap: Dp = STRING_GAP, onPick: (String) -> Unit) {
     val density = LocalDensity.current
+    val start = sectionStart(session.question.firstNote)
+    val frets = start until start + FRETS_SHOWN
     // The spots have a fixed size, so very large text would not fit. Screen readers get the full name.
-    CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(1.2f))) {
-        Column(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-            Box(
-                Modifier.size(FRET_WIDTH * (FRETS + 1), STRING_GAP * OPEN_STRINGS.size)
-                    .clip(MaterialTheme.shapes.medium).drawBehind { drawNeck() },
+    CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(if (stringGap < STRING_GAP) 1f else 1.2f))) {
+        Column(Modifier.fillMaxWidth()) {
+            BoxWithConstraints(
+                Modifier.fillMaxWidth().height(stringGap * OPEN_STRINGS.size)
+                    .clip(MaterialTheme.shapes.medium).drawBehind { drawNeck(frets) },
             ) {
-                for (string in OPEN_STRINGS.indices) for (fret in 0..FRETS) {
+                val width = maxWidth / FRETS_SHOWN
+                for (string in OPEN_STRINGS.indices) for (fret in frets) {
                     val name = neckNote(string, fret)
-                    if (name in session.question.options) Spot(session, name, string, fret, onPick)
+                    if (name in session.question.options) {
+                        Spot(session, name, string, fret, stringGap < STRING_GAP, Modifier.offset(width * (fret - start), stringGap * string).size(width, stringGap), onPick)
+                    }
                 }
             }
             Row(Modifier.padding(top = 4.dp).clearAndSetSemantics {}) {
-                for (fret in 0..FRETS) Text(
-                    if (fret == 0) "Open" else "$fret", Modifier.width(FRET_WIDTH), textAlign = TextAlign.Center,
+                for (fret in frets) Text(
+                    if (fret == 0) "Open" else "$fret", Modifier.weight(1f), textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -61,13 +76,13 @@ internal fun GuitarNeck(session: Session, onPick: (String) -> Unit) {
 }
 
 @Composable
-private fun Spot(session: Session, name: String, string: Int, fret: Int, onPick: (String) -> Unit) {
+private fun Spot(session: Session, name: String, string: Int, fret: Int, oneLine: Boolean, modifier: Modifier, onPick: (String) -> Unit) {
     val colors = LocalAnswerColors.current
     val mark = session.mark(name)
     Surface(
         onClick = { onPick(name) },
         enabled = !session.checked,
-        modifier = Modifier.offset(FRET_WIDTH * fret, STRING_GAP * string).size(FRET_WIDTH, STRING_GAP).padding(6.dp, 3.dp)
+        modifier = modifier.padding(8.dp, 3.dp)
             .semantics { contentDescription = "${name.replace("/", " or ")}, string ${string + 1}, ${if (fret == 0) "open" else "fret $fret"}" }
             .describe(mark),
         shape = MaterialTheme.shapes.small,
@@ -75,24 +90,25 @@ private fun Spot(session: Session, name: String, string: Int, fret: Int, onPick:
         contentColor = when (mark) { Mark.RIGHT -> colors.right; Mark.WRONG -> colors.wrong; Mark.NONE -> Color(0xFF23273A) },
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Text(name.replace("/", "\n"), Modifier.clearAndSetSemantics {}, textAlign = TextAlign.Center,
+            Text(if (oneLine) name else name.replace("/", "\n"), Modifier.clearAndSetSemantics {}, textAlign = TextAlign.Center,
                 style = if ('/' in name) MaterialTheme.typography.labelMedium else MaterialTheme.typography.titleMedium)
         }
     }
 }
 
-private fun DrawScope.drawNeck() {
-    val fretWidth = FRET_WIDTH.toPx()
-    val gap = STRING_GAP.toPx()
+private fun DrawScope.drawNeck(frets: IntRange) {
+    val fretWidth = size.width / FRETS_SHOWN
+    val gap = size.height / OPEN_STRINGS.size
     drawRect(Color(0xFF23273A))
-    drawRect(Color(0xFF3A4058), size = size.copy(width = fretWidth)) // open strings, before the nut
+    if (frets.first == 0) drawRect(Color(0xFF3A4058), size = size.copy(width = fretWidth)) // open strings, before the nut
     val inlay = Color(0xFF59607C)
-    for (fret in listOf(3, 5, 7, 9)) drawCircle(inlay, 7.dp.toPx(), Offset((fret + 0.5f) * fretWidth, size.height / 2))
-    for (y in listOf(gap * 2, gap * 4)) drawCircle(inlay, 7.dp.toPx(), Offset((FRETS + 0.5f) * fretWidth, y))
-    for (fret in 1..FRETS) {
-        val x = fret * fretWidth
-        if (fret == 1) drawLine(Color(0xFFE8EAF3), Offset(x, 0f), Offset(x, size.height), 5.dp.toPx())
-        else drawLine(Color(0xFF868CA3), Offset(x, 0f), Offset(x, size.height), 2.dp.toPx())
+    frets.forEachIndexed { i, fret ->
+        val center = (i + 0.5f) * fretWidth
+        if (fret in listOf(3, 5, 7, 9, 15, 17, 19)) drawCircle(inlay, 7.dp.toPx(), Offset(center, size.height / 2))
+        if (fret == 12) for (y in listOf(gap * 2, gap * 4)) drawCircle(inlay, 7.dp.toPx(), Offset(center, y))
+        val x = i * fretWidth
+        if (fret == 1) drawLine(Color(0xFFE8EAF3), Offset(x, 0f), Offset(x, size.height), 5.dp.toPx()) // the nut
+        else if (i > 0) drawLine(Color(0xFF868CA3), Offset(x, 0f), Offset(x, size.height), 2.dp.toPx())
     }
     for (string in OPEN_STRINGS.indices) {
         val y = (string + 0.5f) * gap

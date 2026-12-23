@@ -31,6 +31,7 @@ internal fun pitch(level: Int, r: Random): Question {
         notes = if (compare) listOf(Note(first, 0.0, 0.9), Note(note, 1.3, 1.8)) else listOf(Note(note, 0.0, 2.0)),
         reveal = noteName(note),
         keyboard = true,
+        firstNote = if (compare) first else null,
     )
 }
 
