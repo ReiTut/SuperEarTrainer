@@ -5,7 +5,6 @@ import com.reitut.supereartrainer.theory.INTERVALS
 import com.reitut.supereartrainer.theory.PITCH_CLASSES
 import com.reitut.supereartrainer.theory.SCALES
 import com.reitut.supereartrainer.theory.Tone
-import com.reitut.supereartrainer.theory.noteName
 import com.reitut.supereartrainer.theory.spellAll
 import kotlin.random.Random
 
@@ -29,7 +28,8 @@ internal fun pitch(level: Int, r: Random): Question {
         options = steps.map { PITCH_CLASSES[(first + it) % 12] },
         answer = listOf(PITCH_CLASSES[note % 12]),
         notes = if (compare) listOf(Note(first, 0.0, 0.9), Note(note, 1.3, 1.8)) else listOf(Note(note, 0.0, 2.0)),
-        reveal = noteName(note),
+        // Only the name is asked: the piano has one octave, and the neck may not reach the note that played.
+        reveal = "${PITCH_CLASSES[note % 12]}, in any octave",
         keyboard = true,
         firstNote = if (compare) first else null,
     )
