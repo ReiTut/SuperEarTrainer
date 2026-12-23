@@ -1,0 +1,1 @@
+<resources><string name="app_name">Super Ear Trainer</string><color name="window">#F3F4F8</color><color name="icon_background">#3049D1</color><style name="Theme.App" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/window</item></style></resources>

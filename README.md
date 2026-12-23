@@ -1,2 +1,51 @@
-# SuperEarTrainer
-An ear trainer for me to become better at it
+# Super Ear Trainer
+
+An Android ear trainer for playing by ear, improvising, judging pitch and transcribing. It works offline, with real piano and electric guitar recordings.
+
+## Install
+
+Download the APK from the [latest release](https://github.com/ReiTut/SuperEarTrainer/releases/latest) and open it on a phone with Android 8.0 or newer. After that, the app finds new releases by itself.
+
+## Training
+
+| Exercise | What you do |
+|---|---|
+| Pitch | Name a single note |
+| Intervals | Name the distance between two notes |
+| Chords | Recognise the chord quality |
+| Scales | Identify the scale type |
+| Play by ear | Hear where a note sits in the key |
+| Progressions | Follow the chords of a song |
+| Transcription | Enter the melody you hear |
+| Tuning | Judge whether a note is flat or sharp |
+
+Each exercise has six levels, from Beginner to Professional. A level never ends: questions are made up as you play. You can change level at any time, and after 15 right answers in a row the app offers the next one.
+
+## How the sounds are checked
+
+Every note from E2 to C6 is a real recording, retuned to equal temperament (A4 = 440 Hz).
+
+- `tools/samples/verify.mjs` measures each finished file with the McLeod and YIN pitch detectors, and checks the fundamental on its own.
+- `AudioTest` measures the files again with a third detector on every build, and checks mixed melodies, chords and detuned notes.
+- `TheoryTest` compares every interval, chord and scale, in every key, with answers from the independent [tonal](https://github.com/tonaljs/tonal) library.
+
+## Code
+
+Each folder has a `FOLDER.md` that explains it. Start with [FOLDER.md](FOLDER.md).
+
+## Build
+
+Open the folder in Android Studio, or run:
+
+```
+gradlew testDebugUnitTest assembleDebug
+```
+
+A release build is signed only when `~/.android/supereartrainer/signing.properties` exists. Every release must use the same key, or installed copies cannot update.
+
+To publish an update, raise `versionCode` and `versionName` in `app/build.gradle.kts`, build `assembleRelease`, and attach the APK to a GitHub release tagged `v` plus the version name, such as `v1.0.1`.
+
+## Sound credits
+
+- Piano: [Salamander Grand Piano V3](https://github.com/sfzinstruments/SalamanderGrandPiano) by Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Trimmed, mixed to mono and retuned.
+- Electric guitar: [FSBS Electric Guitar Clean](https://freepats.zenvoid.org/ElectricGuitar/clean-electric-guitar.html) by FreePats, CC0.

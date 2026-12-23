@@ -1,0 +1,986 @@
+I|2m|C|1|Db
+I|2m|C#|1|D
+I|2m|Db|1|Ebb
+I|2m|D|1|Eb
+I|2m|D#|1|E
+I|2m|Eb|1|Fb
+I|2m|E|1|F
+I|2m|F|1|Gb
+I|2m|F#|1|G
+I|2m|Gb|1|Abb
+I|2m|G|1|Ab
+I|2m|G#|1|A
+I|2m|Ab|1|Bbb
+I|2m|A|1|Bb
+I|2m|A#|1|B
+I|2m|Bb|1|Cb
+I|2m|B|1|C
+I|2M|C|2|D
+I|2M|C#|2|D#
+I|2M|Db|2|Eb
+I|2M|D|2|E
+I|2M|D#|2|E#
+I|2M|Eb|2|F
+I|2M|E|2|F#
+I|2M|F|2|G
+I|2M|F#|2|G#
+I|2M|Gb|2|Ab
+I|2M|G|2|A
+I|2M|G#|2|A#
+I|2M|Ab|2|Bb
+I|2M|A|2|B
+I|2M|A#|2|B#
+I|2M|Bb|2|C
+I|2M|B|2|C#
+I|3m|C|3|Eb
+I|3m|C#|3|E
+I|3m|Db|3|Fb
+I|3m|D|3|F
+I|3m|D#|3|F#
+I|3m|Eb|3|Gb
+I|3m|E|3|G
+I|3m|F|3|Ab
+I|3m|F#|3|A
+I|3m|Gb|3|Bbb
+I|3m|G|3|Bb
+I|3m|G#|3|B
+I|3m|Ab|3|Cb
+I|3m|A|3|C
+I|3m|A#|3|C#
+I|3m|Bb|3|Db
+I|3m|B|3|D
+I|3M|C|4|E
+I|3M|C#|4|E#
+I|3M|Db|4|F
+I|3M|D|4|F#
+I|3M|D#|4|F##
+I|3M|Eb|4|G
+I|3M|E|4|G#
+I|3M|F|4|A
+I|3M|F#|4|A#
+I|3M|Gb|4|Bb
+I|3M|G|4|B
+I|3M|G#|4|B#
+I|3M|Ab|4|C
+I|3M|A|4|C#
+I|3M|A#|4|C##
+I|3M|Bb|4|D
+I|3M|B|4|D#
+I|4P|C|5|F
+I|4P|C#|5|F#
+I|4P|Db|5|Gb
+I|4P|D|5|G
+I|4P|D#|5|G#
+I|4P|Eb|5|Ab
+I|4P|E|5|A
+I|4P|F|5|Bb
+I|4P|F#|5|B
+I|4P|Gb|5|Cb
+I|4P|G|5|C
+I|4P|G#|5|C#
+I|4P|Ab|5|Db
+I|4P|A|5|D
+I|4P|A#|5|D#
+I|4P|Bb|5|Eb
+I|4P|B|5|E
+I|4A|C|6|F#
+I|4A|C#|6|F##
+I|4A|Db|6|G
+I|4A|D|6|G#
+I|4A|D#|6|G##
+I|4A|Eb|6|A
+I|4A|E|6|A#
+I|4A|F|6|B
+I|4A|F#|6|B#
+I|4A|Gb|6|C
+I|4A|G|6|C#
+I|4A|G#|6|C##
+I|4A|Ab|6|D
+I|4A|A|6|D#
+I|4A|A#|6|D##
+I|4A|Bb|6|E
+I|4A|B|6|E#
+I|5P|C|7|G
+I|5P|C#|7|G#
+I|5P|Db|7|Ab
+I|5P|D|7|A
+I|5P|D#|7|A#
+I|5P|Eb|7|Bb
+I|5P|E|7|B
+I|5P|F|7|C
+I|5P|F#|7|C#
+I|5P|Gb|7|Db
+I|5P|G|7|D
+I|5P|G#|7|D#
+I|5P|Ab|7|Eb
+I|5P|A|7|E
+I|5P|A#|7|E#
+I|5P|Bb|7|F
+I|5P|B|7|F#
+I|6m|C|8|Ab
+I|6m|C#|8|A
+I|6m|Db|8|Bbb
+I|6m|D|8|Bb
+I|6m|D#|8|B
+I|6m|Eb|8|Cb
+I|6m|E|8|C
+I|6m|F|8|Db
+I|6m|F#|8|D
+I|6m|Gb|8|Ebb
+I|6m|G|8|Eb
+I|6m|G#|8|E
+I|6m|Ab|8|Fb
+I|6m|A|8|F
+I|6m|A#|8|F#
+I|6m|Bb|8|Gb
+I|6m|B|8|G
+I|6M|C|9|A
+I|6M|C#|9|A#
+I|6M|Db|9|Bb
+I|6M|D|9|B
+I|6M|D#|9|B#
+I|6M|Eb|9|C
+I|6M|E|9|C#
+I|6M|F|9|D
+I|6M|F#|9|D#
+I|6M|Gb|9|Eb
+I|6M|G|9|E
+I|6M|G#|9|E#
+I|6M|Ab|9|F
+I|6M|A|9|F#
+I|6M|A#|9|F##
+I|6M|Bb|9|G
+I|6M|B|9|G#
+I|7m|C|10|Bb
+I|7m|C#|10|B
+I|7m|Db|10|Cb
+I|7m|D|10|C
+I|7m|D#|10|C#
+I|7m|Eb|10|Db
+I|7m|E|10|D
+I|7m|F|10|Eb
+I|7m|F#|10|E
+I|7m|Gb|10|Fb
+I|7m|G|10|F
+I|7m|G#|10|F#
+I|7m|Ab|10|Gb
+I|7m|A|10|G
+I|7m|A#|10|G#
+I|7m|Bb|10|Ab
+I|7m|B|10|A
+I|7M|C|11|B
+I|7M|C#|11|B#
+I|7M|Db|11|C
+I|7M|D|11|C#
+I|7M|D#|11|C##
+I|7M|Eb|11|D
+I|7M|E|11|D#
+I|7M|F|11|E
+I|7M|F#|11|E#
+I|7M|Gb|11|F
+I|7M|G|11|F#
+I|7M|G#|11|F##
+I|7M|Ab|11|G
+I|7M|A|11|G#
+I|7M|A#|11|G##
+I|7M|Bb|11|A
+I|7M|B|11|A#
+I|8P|C|12|C
+I|8P|C#|12|C#
+I|8P|Db|12|Db
+I|8P|D|12|D
+I|8P|D#|12|D#
+I|8P|Eb|12|Eb
+I|8P|E|12|E
+I|8P|F|12|F
+I|8P|F#|12|F#
+I|8P|Gb|12|Gb
+I|8P|G|12|G
+I|8P|G#|12|G#
+I|8P|Ab|12|Ab
+I|8P|A|12|A
+I|8P|A#|12|A#
+I|8P|Bb|12|Bb
+I|8P|B|12|B
+I|9m|C|13|Db
+I|9m|C#|13|D
+I|9m|Db|13|Ebb
+I|9m|D|13|Eb
+I|9m|D#|13|E
+I|9m|Eb|13|Fb
+I|9m|E|13|F
+I|9m|F|13|Gb
+I|9m|F#|13|G
+I|9m|Gb|13|Abb
+I|9m|G|13|Ab
+I|9m|G#|13|A
+I|9m|Ab|13|Bbb
+I|9m|A|13|Bb
+I|9m|A#|13|B
+I|9m|Bb|13|Cb
+I|9m|B|13|C
+I|9M|C|14|D
+I|9M|C#|14|D#
+I|9M|Db|14|Eb
+I|9M|D|14|E
+I|9M|D#|14|E#
+I|9M|Eb|14|F
+I|9M|E|14|F#
+I|9M|F|14|G
+I|9M|F#|14|G#
+I|9M|Gb|14|Ab
+I|9M|G|14|A
+I|9M|G#|14|A#
+I|9M|Ab|14|Bb
+I|9M|A|14|B
+I|9M|A#|14|B#
+I|9M|Bb|14|C
+I|9M|B|14|C#
+I|10m|C|15|Eb
+I|10m|C#|15|E
+I|10m|Db|15|Fb
+I|10m|D|15|F
+I|10m|D#|15|F#
+I|10m|Eb|15|Gb
+I|10m|E|15|G
+I|10m|F|15|Ab
+I|10m|F#|15|A
+I|10m|Gb|15|Bbb
+I|10m|G|15|Bb
+I|10m|G#|15|B
+I|10m|Ab|15|Cb
+I|10m|A|15|C
+I|10m|A#|15|C#
+I|10m|Bb|15|Db
+I|10m|B|15|D
+I|10M|C|16|E
+I|10M|C#|16|E#
+I|10M|Db|16|F
+I|10M|D|16|F#
+I|10M|D#|16|F##
+I|10M|Eb|16|G
+I|10M|E|16|G#
+I|10M|F|16|A
+I|10M|F#|16|A#
+I|10M|Gb|16|Bb
+I|10M|G|16|B
+I|10M|G#|16|B#
+I|10M|Ab|16|C
+I|10M|A|16|C#
+I|10M|A#|16|C##
+I|10M|Bb|16|D
+I|10M|B|16|D#
+I|11P|C|17|F
+I|11P|C#|17|F#
+I|11P|Db|17|Gb
+I|11P|D|17|G
+I|11P|D#|17|G#
+I|11P|Eb|17|Ab
+I|11P|E|17|A
+I|11P|F|17|Bb
+I|11P|F#|17|B
+I|11P|Gb|17|Cb
+I|11P|G|17|C
+I|11P|G#|17|C#
+I|11P|Ab|17|Db
+I|11P|A|17|D
+I|11P|A#|17|D#
+I|11P|Bb|17|Eb
+I|11P|B|17|E
+I|11A|C|18|F#
+I|11A|C#|18|F##
+I|11A|Db|18|G
+I|11A|D|18|G#
+I|11A|D#|18|G##
+I|11A|Eb|18|A
+I|11A|E|18|A#
+I|11A|F|18|B
+I|11A|F#|18|B#
+I|11A|Gb|18|C
+I|11A|G|18|C#
+I|11A|G#|18|C##
+I|11A|Ab|18|D
+I|11A|A|18|D#
+I|11A|A#|18|D##
+I|11A|Bb|18|E
+I|11A|B|18|E#
+I|12P|C|19|G
+I|12P|C#|19|G#
+I|12P|Db|19|Ab
+I|12P|D|19|A
+I|12P|D#|19|A#
+I|12P|Eb|19|Bb
+I|12P|E|19|B
+I|12P|F|19|C
+I|12P|F#|19|C#
+I|12P|Gb|19|Db
+I|12P|G|19|D
+I|12P|G#|19|D#
+I|12P|Ab|19|Eb
+I|12P|A|19|E
+I|12P|A#|19|E#
+I|12P|Bb|19|F
+I|12P|B|19|F#
+I|13m|C|20|Ab
+I|13m|C#|20|A
+I|13m|Db|20|Bbb
+I|13m|D|20|Bb
+I|13m|D#|20|B
+I|13m|Eb|20|Cb
+I|13m|E|20|C
+I|13m|F|20|Db
+I|13m|F#|20|D
+I|13m|Gb|20|Ebb
+I|13m|G|20|Eb
+I|13m|G#|20|E
+I|13m|Ab|20|Fb
+I|13m|A|20|F
+I|13m|A#|20|F#
+I|13m|Bb|20|Gb
+I|13m|B|20|G
+I|13M|C|21|A
+I|13M|C#|21|A#
+I|13M|Db|21|Bb
+I|13M|D|21|B
+I|13M|D#|21|B#
+I|13M|Eb|21|C
+I|13M|E|21|C#
+I|13M|F|21|D
+I|13M|F#|21|D#
+I|13M|Gb|21|Eb
+I|13M|G|21|E
+I|13M|G#|21|E#
+I|13M|Ab|21|F
+I|13M|A|21|F#
+I|13M|A#|21|F##
+I|13M|Bb|21|G
+I|13M|B|21|G#
+C|M|C|0 4 7|C E G
+C|M|C#|0 4 7|C# E# G#
+C|M|Db|0 4 7|Db F Ab
+C|M|D|0 4 7|D F# A
+C|M|D#|0 4 7|D# F## A#
+C|M|Eb|0 4 7|Eb G Bb
+C|M|E|0 4 7|E G# B
+C|M|F|0 4 7|F A C
+C|M|F#|0 4 7|F# A# C#
+C|M|Gb|0 4 7|Gb Bb Db
+C|M|G|0 4 7|G B D
+C|M|G#|0 4 7|G# B# D#
+C|M|Ab|0 4 7|Ab C Eb
+C|M|A|0 4 7|A C# E
+C|M|A#|0 4 7|A# C## E#
+C|M|Bb|0 4 7|Bb D F
+C|M|B|0 4 7|B D# F#
+C|m|C|0 3 7|C Eb G
+C|m|C#|0 3 7|C# E G#
+C|m|Db|0 3 7|Db Fb Ab
+C|m|D|0 3 7|D F A
+C|m|D#|0 3 7|D# F# A#
+C|m|Eb|0 3 7|Eb Gb Bb
+C|m|E|0 3 7|E G B
+C|m|F|0 3 7|F Ab C
+C|m|F#|0 3 7|F# A C#
+C|m|Gb|0 3 7|Gb Bbb Db
+C|m|G|0 3 7|G Bb D
+C|m|G#|0 3 7|G# B D#
+C|m|Ab|0 3 7|Ab Cb Eb
+C|m|A|0 3 7|A C E
+C|m|A#|0 3 7|A# C# E#
+C|m|Bb|0 3 7|Bb Db F
+C|m|B|0 3 7|B D F#
+C|dim|C|0 3 6|C Eb Gb
+C|dim|C#|0 3 6|C# E G
+C|dim|Db|0 3 6|Db Fb Abb
+C|dim|D|0 3 6|D F Ab
+C|dim|D#|0 3 6|D# F# A
+C|dim|Eb|0 3 6|Eb Gb Bbb
+C|dim|E|0 3 6|E G Bb
+C|dim|F|0 3 6|F Ab Cb
+C|dim|F#|0 3 6|F# A C
+C|dim|Gb|0 3 6|Gb Bbb Dbb
+C|dim|G|0 3 6|G Bb Db
+C|dim|G#|0 3 6|G# B D
+C|dim|Ab|0 3 6|Ab Cb Ebb
+C|dim|A|0 3 6|A C Eb
+C|dim|A#|0 3 6|A# C# E
+C|dim|Bb|0 3 6|Bb Db Fb
+C|dim|B|0 3 6|B D F
+C|aug|C|0 4 8|C E G#
+C|aug|C#|0 4 8|C# E# G##
+C|aug|Db|0 4 8|Db F A
+C|aug|D|0 4 8|D F# A#
+C|aug|D#|0 4 8|D# F## A##
+C|aug|Eb|0 4 8|Eb G B
+C|aug|E|0 4 8|E G# B#
+C|aug|F|0 4 8|F A C#
+C|aug|F#|0 4 8|F# A# C##
+C|aug|Gb|0 4 8|Gb Bb D
+C|aug|G|0 4 8|G B D#
+C|aug|G#|0 4 8|G# B# D##
+C|aug|Ab|0 4 8|Ab C E
+C|aug|A|0 4 8|A C# E#
+C|aug|A#|0 4 8|A# C## E##
+C|aug|Bb|0 4 8|Bb D F#
+C|aug|B|0 4 8|B D# F##
+C|sus2|C|0 2 7|C D G
+C|sus2|C#|0 2 7|C# D# G#
+C|sus2|Db|0 2 7|Db Eb Ab
+C|sus2|D|0 2 7|D E A
+C|sus2|D#|0 2 7|D# E# A#
+C|sus2|Eb|0 2 7|Eb F Bb
+C|sus2|E|0 2 7|E F# B
+C|sus2|F|0 2 7|F G C
+C|sus2|F#|0 2 7|F# G# C#
+C|sus2|Gb|0 2 7|Gb Ab Db
+C|sus2|G|0 2 7|G A D
+C|sus2|G#|0 2 7|G# A# D#
+C|sus2|Ab|0 2 7|Ab Bb Eb
+C|sus2|A|0 2 7|A B E
+C|sus2|A#|0 2 7|A# B# E#
+C|sus2|Bb|0 2 7|Bb C F
+C|sus2|B|0 2 7|B C# F#
+C|sus4|C|0 5 7|C F G
+C|sus4|C#|0 5 7|C# F# G#
+C|sus4|Db|0 5 7|Db Gb Ab
+C|sus4|D|0 5 7|D G A
+C|sus4|D#|0 5 7|D# G# A#
+C|sus4|Eb|0 5 7|Eb Ab Bb
+C|sus4|E|0 5 7|E A B
+C|sus4|F|0 5 7|F Bb C
+C|sus4|F#|0 5 7|F# B C#
+C|sus4|Gb|0 5 7|Gb Cb Db
+C|sus4|G|0 5 7|G C D
+C|sus4|G#|0 5 7|G# C# D#
+C|sus4|Ab|0 5 7|Ab Db Eb
+C|sus4|A|0 5 7|A D E
+C|sus4|A#|0 5 7|A# D# E#
+C|sus4|Bb|0 5 7|Bb Eb F
+C|sus4|B|0 5 7|B E F#
+C|maj7|C|0 4 7 11|C E G B
+C|maj7|C#|0 4 7 11|C# E# G# B#
+C|maj7|Db|0 4 7 11|Db F Ab C
+C|maj7|D|0 4 7 11|D F# A C#
+C|maj7|D#|0 4 7 11|D# F## A# C##
+C|maj7|Eb|0 4 7 11|Eb G Bb D
+C|maj7|E|0 4 7 11|E G# B D#
+C|maj7|F|0 4 7 11|F A C E
+C|maj7|F#|0 4 7 11|F# A# C# E#
+C|maj7|Gb|0 4 7 11|Gb Bb Db F
+C|maj7|G|0 4 7 11|G B D F#
+C|maj7|G#|0 4 7 11|G# B# D# F##
+C|maj7|Ab|0 4 7 11|Ab C Eb G
+C|maj7|A|0 4 7 11|A C# E G#
+C|maj7|A#|0 4 7 11|A# C## E# G##
+C|maj7|Bb|0 4 7 11|Bb D F A
+C|maj7|B|0 4 7 11|B D# F# A#
+C|7|C|0 4 7 10|C E G Bb
+C|7|C#|0 4 7 10|C# E# G# B
+C|7|Db|0 4 7 10|Db F Ab Cb
+C|7|D|0 4 7 10|D F# A C
+C|7|D#|0 4 7 10|D# F## A# C#
+C|7|Eb|0 4 7 10|Eb G Bb Db
+C|7|E|0 4 7 10|E G# B D
+C|7|F|0 4 7 10|F A C Eb
+C|7|F#|0 4 7 10|F# A# C# E
+C|7|Gb|0 4 7 10|Gb Bb Db Fb
+C|7|G|0 4 7 10|G B D F
+C|7|G#|0 4 7 10|G# B# D# F#
+C|7|Ab|0 4 7 10|Ab C Eb Gb
+C|7|A|0 4 7 10|A C# E G
+C|7|A#|0 4 7 10|A# C## E# G#
+C|7|Bb|0 4 7 10|Bb D F Ab
+C|7|B|0 4 7 10|B D# F# A
+C|m7|C|0 3 7 10|C Eb G Bb
+C|m7|C#|0 3 7 10|C# E G# B
+C|m7|Db|0 3 7 10|Db Fb Ab Cb
+C|m7|D|0 3 7 10|D F A C
+C|m7|D#|0 3 7 10|D# F# A# C#
+C|m7|Eb|0 3 7 10|Eb Gb Bb Db
+C|m7|E|0 3 7 10|E G B D
+C|m7|F|0 3 7 10|F Ab C Eb
+C|m7|F#|0 3 7 10|F# A C# E
+C|m7|Gb|0 3 7 10|Gb Bbb Db Fb
+C|m7|G|0 3 7 10|G Bb D F
+C|m7|G#|0 3 7 10|G# B D# F#
+C|m7|Ab|0 3 7 10|Ab Cb Eb Gb
+C|m7|A|0 3 7 10|A C E G
+C|m7|A#|0 3 7 10|A# C# E# G#
+C|m7|Bb|0 3 7 10|Bb Db F Ab
+C|m7|B|0 3 7 10|B D F# A
+C|m7b5|C|0 3 6 10|C Eb Gb Bb
+C|m7b5|C#|0 3 6 10|C# E G B
+C|m7b5|Db|0 3 6 10|Db Fb Abb Cb
+C|m7b5|D|0 3 6 10|D F Ab C
+C|m7b5|D#|0 3 6 10|D# F# A C#
+C|m7b5|Eb|0 3 6 10|Eb Gb Bbb Db
+C|m7b5|E|0 3 6 10|E G Bb D
+C|m7b5|F|0 3 6 10|F Ab Cb Eb
+C|m7b5|F#|0 3 6 10|F# A C E
+C|m7b5|Gb|0 3 6 10|Gb Bbb Dbb Fb
+C|m7b5|G|0 3 6 10|G Bb Db F
+C|m7b5|G#|0 3 6 10|G# B D F#
+C|m7b5|Ab|0 3 6 10|Ab Cb Ebb Gb
+C|m7b5|A|0 3 6 10|A C Eb G
+C|m7b5|A#|0 3 6 10|A# C# E G#
+C|m7b5|Bb|0 3 6 10|Bb Db Fb Ab
+C|m7b5|B|0 3 6 10|B D F A
+C|dim7|C|0 3 6 9|C Eb Gb Bbb
+C|dim7|C#|0 3 6 9|C# E G Bb
+C|dim7|Db|0 3 6 9|Db Fb Abb Cbb
+C|dim7|D|0 3 6 9|D F Ab Cb
+C|dim7|D#|0 3 6 9|D# F# A C
+C|dim7|Eb|0 3 6 9|Eb Gb Bbb Dbb
+C|dim7|E|0 3 6 9|E G Bb Db
+C|dim7|F|0 3 6 9|F Ab Cb Ebb
+C|dim7|F#|0 3 6 9|F# A C Eb
+C|dim7|Gb|0 3 6 9|Gb Bbb Dbb Fbb
+C|dim7|G|0 3 6 9|G Bb Db Fb
+C|dim7|G#|0 3 6 9|G# B D F
+C|dim7|Ab|0 3 6 9|Ab Cb Ebb Gbb
+C|dim7|A|0 3 6 9|A C Eb Gb
+C|dim7|A#|0 3 6 9|A# C# E G
+C|dim7|Bb|0 3 6 9|Bb Db Fb Abb
+C|dim7|B|0 3 6 9|B D F Ab
+C|mMaj7|C|0 3 7 11|C Eb G B
+C|mMaj7|C#|0 3 7 11|C# E G# B#
+C|mMaj7|Db|0 3 7 11|Db Fb Ab C
+C|mMaj7|D|0 3 7 11|D F A C#
+C|mMaj7|D#|0 3 7 11|D# F# A# C##
+C|mMaj7|Eb|0 3 7 11|Eb Gb Bb D
+C|mMaj7|E|0 3 7 11|E G B D#
+C|mMaj7|F|0 3 7 11|F Ab C E
+C|mMaj7|F#|0 3 7 11|F# A C# E#
+C|mMaj7|Gb|0 3 7 11|Gb Bbb Db F
+C|mMaj7|G|0 3 7 11|G Bb D F#
+C|mMaj7|G#|0 3 7 11|G# B D# F##
+C|mMaj7|Ab|0 3 7 11|Ab Cb Eb G
+C|mMaj7|A|0 3 7 11|A C E G#
+C|mMaj7|A#|0 3 7 11|A# C# E# G##
+C|mMaj7|Bb|0 3 7 11|Bb Db F A
+C|mMaj7|B|0 3 7 11|B D F# A#
+C|maj9|C|0 4 7 11 14|C E G B D
+C|maj9|C#|0 4 7 11 14|C# E# G# B# D#
+C|maj9|Db|0 4 7 11 14|Db F Ab C Eb
+C|maj9|D|0 4 7 11 14|D F# A C# E
+C|maj9|D#|0 4 7 11 14|D# F## A# C## E#
+C|maj9|Eb|0 4 7 11 14|Eb G Bb D F
+C|maj9|E|0 4 7 11 14|E G# B D# F#
+C|maj9|F|0 4 7 11 14|F A C E G
+C|maj9|F#|0 4 7 11 14|F# A# C# E# G#
+C|maj9|Gb|0 4 7 11 14|Gb Bb Db F Ab
+C|maj9|G|0 4 7 11 14|G B D F# A
+C|maj9|G#|0 4 7 11 14|G# B# D# F## A#
+C|maj9|Ab|0 4 7 11 14|Ab C Eb G Bb
+C|maj9|A|0 4 7 11 14|A C# E G# B
+C|maj9|A#|0 4 7 11 14|A# C## E# G## B#
+C|maj9|Bb|0 4 7 11 14|Bb D F A C
+C|maj9|B|0 4 7 11 14|B D# F# A# C#
+C|9|C|0 4 7 10 14|C E G Bb D
+C|9|C#|0 4 7 10 14|C# E# G# B D#
+C|9|Db|0 4 7 10 14|Db F Ab Cb Eb
+C|9|D|0 4 7 10 14|D F# A C E
+C|9|D#|0 4 7 10 14|D# F## A# C# E#
+C|9|Eb|0 4 7 10 14|Eb G Bb Db F
+C|9|E|0 4 7 10 14|E G# B D F#
+C|9|F|0 4 7 10 14|F A C Eb G
+C|9|F#|0 4 7 10 14|F# A# C# E G#
+C|9|Gb|0 4 7 10 14|Gb Bb Db Fb Ab
+C|9|G|0 4 7 10 14|G B D F A
+C|9|G#|0 4 7 10 14|G# B# D# F# A#
+C|9|Ab|0 4 7 10 14|Ab C Eb Gb Bb
+C|9|A|0 4 7 10 14|A C# E G B
+C|9|A#|0 4 7 10 14|A# C## E# G# B#
+C|9|Bb|0 4 7 10 14|Bb D F Ab C
+C|9|B|0 4 7 10 14|B D# F# A C#
+C|m9|C|0 3 7 10 14|C Eb G Bb D
+C|m9|C#|0 3 7 10 14|C# E G# B D#
+C|m9|Db|0 3 7 10 14|Db Fb Ab Cb Eb
+C|m9|D|0 3 7 10 14|D F A C E
+C|m9|D#|0 3 7 10 14|D# F# A# C# E#
+C|m9|Eb|0 3 7 10 14|Eb Gb Bb Db F
+C|m9|E|0 3 7 10 14|E G B D F#
+C|m9|F|0 3 7 10 14|F Ab C Eb G
+C|m9|F#|0 3 7 10 14|F# A C# E G#
+C|m9|Gb|0 3 7 10 14|Gb Bbb Db Fb Ab
+C|m9|G|0 3 7 10 14|G Bb D F A
+C|m9|G#|0 3 7 10 14|G# B D# F# A#
+C|m9|Ab|0 3 7 10 14|Ab Cb Eb Gb Bb
+C|m9|A|0 3 7 10 14|A C E G B
+C|m9|A#|0 3 7 10 14|A# C# E# G# B#
+C|m9|Bb|0 3 7 10 14|Bb Db F Ab C
+C|m9|B|0 3 7 10 14|B D F# A C#
+C|7b9|C|0 4 7 10 13|C E G Bb Db
+C|7b9|C#|0 4 7 10 13|C# E# G# B D
+C|7b9|Db|0 4 7 10 13|Db F Ab Cb Ebb
+C|7b9|D|0 4 7 10 13|D F# A C Eb
+C|7b9|D#|0 4 7 10 13|D# F## A# C# E
+C|7b9|Eb|0 4 7 10 13|Eb G Bb Db Fb
+C|7b9|E|0 4 7 10 13|E G# B D F
+C|7b9|F|0 4 7 10 13|F A C Eb Gb
+C|7b9|F#|0 4 7 10 13|F# A# C# E G
+C|7b9|Gb|0 4 7 10 13|Gb Bb Db Fb Abb
+C|7b9|G|0 4 7 10 13|G B D F Ab
+C|7b9|G#|0 4 7 10 13|G# B# D# F# A
+C|7b9|Ab|0 4 7 10 13|Ab C Eb Gb Bbb
+C|7b9|A|0 4 7 10 13|A C# E G Bb
+C|7b9|A#|0 4 7 10 13|A# C## E# G# B
+C|7b9|Bb|0 4 7 10 13|Bb D F Ab Cb
+C|7b9|B|0 4 7 10 13|B D# F# A C
+C|7#9|C|0 4 7 10 15|C E G Bb D#
+C|7#9|C#|0 4 7 10 15|C# E# G# B D##
+C|7#9|Db|0 4 7 10 15|Db F Ab Cb E
+C|7#9|D|0 4 7 10 15|D F# A C E#
+C|7#9|D#|0 4 7 10 15|D# F## A# C# E##
+C|7#9|Eb|0 4 7 10 15|Eb G Bb Db F#
+C|7#9|E|0 4 7 10 15|E G# B D F##
+C|7#9|F|0 4 7 10 15|F A C Eb G#
+C|7#9|F#|0 4 7 10 15|F# A# C# E G##
+C|7#9|Gb|0 4 7 10 15|Gb Bb Db Fb A
+C|7#9|G|0 4 7 10 15|G B D F A#
+C|7#9|G#|0 4 7 10 15|G# B# D# F# A##
+C|7#9|Ab|0 4 7 10 15|Ab C Eb Gb B
+C|7#9|A|0 4 7 10 15|A C# E G B#
+C|7#9|A#|0 4 7 10 15|A# C## E# G# B##
+C|7#9|Bb|0 4 7 10 15|Bb D F Ab C#
+C|7#9|B|0 4 7 10 15|B D# F# A C##
+C|7#11|C|0 4 7 10 18|C E G Bb F#
+C|7#11|C#|0 4 7 10 18|C# E# G# B F##
+C|7#11|Db|0 4 7 10 18|Db F Ab Cb G
+C|7#11|D|0 4 7 10 18|D F# A C G#
+C|7#11|D#|0 4 7 10 18|D# F## A# C# G##
+C|7#11|Eb|0 4 7 10 18|Eb G Bb Db A
+C|7#11|E|0 4 7 10 18|E G# B D A#
+C|7#11|F|0 4 7 10 18|F A C Eb B
+C|7#11|F#|0 4 7 10 18|F# A# C# E B#
+C|7#11|Gb|0 4 7 10 18|Gb Bb Db Fb C
+C|7#11|G|0 4 7 10 18|G B D F C#
+C|7#11|G#|0 4 7 10 18|G# B# D# F# C##
+C|7#11|Ab|0 4 7 10 18|Ab C Eb Gb D
+C|7#11|A|0 4 7 10 18|A C# E G D#
+C|7#11|A#|0 4 7 10 18|A# C## E# G# D##
+C|7#11|Bb|0 4 7 10 18|Bb D F Ab E
+C|7#11|B|0 4 7 10 18|B D# F# A E#
+C|13|C|0 4 7 10 14 21|C E G Bb D A
+C|13|C#|0 4 7 10 14 21|C# E# G# B D# A#
+C|13|Db|0 4 7 10 14 21|Db F Ab Cb Eb Bb
+C|13|D|0 4 7 10 14 21|D F# A C E B
+C|13|D#|0 4 7 10 14 21|D# F## A# C# E# B#
+C|13|Eb|0 4 7 10 14 21|Eb G Bb Db F C
+C|13|E|0 4 7 10 14 21|E G# B D F# C#
+C|13|F|0 4 7 10 14 21|F A C Eb G D
+C|13|F#|0 4 7 10 14 21|F# A# C# E G# D#
+C|13|Gb|0 4 7 10 14 21|Gb Bb Db Fb Ab Eb
+C|13|G|0 4 7 10 14 21|G B D F A E
+C|13|G#|0 4 7 10 14 21|G# B# D# F# A# E#
+C|13|Ab|0 4 7 10 14 21|Ab C Eb Gb Bb F
+C|13|A|0 4 7 10 14 21|A C# E G B F#
+C|13|A#|0 4 7 10 14 21|A# C## E# G# B# F##
+C|13|Bb|0 4 7 10 14 21|Bb D F Ab C G
+C|13|B|0 4 7 10 14 21|B D# F# A C# G#
+S|major|C|0 2 4 5 7 9 11|C D E F G A B
+S|major|C#|0 2 4 5 7 9 11|C# D# E# F# G# A# B#
+S|major|Db|0 2 4 5 7 9 11|Db Eb F Gb Ab Bb C
+S|major|D|0 2 4 5 7 9 11|D E F# G A B C#
+S|major|D#|0 2 4 5 7 9 11|D# E# F## G# A# B# C##
+S|major|Eb|0 2 4 5 7 9 11|Eb F G Ab Bb C D
+S|major|E|0 2 4 5 7 9 11|E F# G# A B C# D#
+S|major|F|0 2 4 5 7 9 11|F G A Bb C D E
+S|major|F#|0 2 4 5 7 9 11|F# G# A# B C# D# E#
+S|major|Gb|0 2 4 5 7 9 11|Gb Ab Bb Cb Db Eb F
+S|major|G|0 2 4 5 7 9 11|G A B C D E F#
+S|major|G#|0 2 4 5 7 9 11|G# A# B# C# D# E# F##
+S|major|Ab|0 2 4 5 7 9 11|Ab Bb C Db Eb F G
+S|major|A|0 2 4 5 7 9 11|A B C# D E F# G#
+S|major|A#|0 2 4 5 7 9 11|A# B# C## D# E# F## G##
+S|major|Bb|0 2 4 5 7 9 11|Bb C D Eb F G A
+S|major|B|0 2 4 5 7 9 11|B C# D# E F# G# A#
+S|minor|C|0 2 3 5 7 8 10|C D Eb F G Ab Bb
+S|minor|C#|0 2 3 5 7 8 10|C# D# E F# G# A B
+S|minor|Db|0 2 3 5 7 8 10|Db Eb Fb Gb Ab Bbb Cb
+S|minor|D|0 2 3 5 7 8 10|D E F G A Bb C
+S|minor|D#|0 2 3 5 7 8 10|D# E# F# G# A# B C#
+S|minor|Eb|0 2 3 5 7 8 10|Eb F Gb Ab Bb Cb Db
+S|minor|E|0 2 3 5 7 8 10|E F# G A B C D
+S|minor|F|0 2 3 5 7 8 10|F G Ab Bb C Db Eb
+S|minor|F#|0 2 3 5 7 8 10|F# G# A B C# D E
+S|minor|Gb|0 2 3 5 7 8 10|Gb Ab Bbb Cb Db Ebb Fb
+S|minor|G|0 2 3 5 7 8 10|G A Bb C D Eb F
+S|minor|G#|0 2 3 5 7 8 10|G# A# B C# D# E F#
+S|minor|Ab|0 2 3 5 7 8 10|Ab Bb Cb Db Eb Fb Gb
+S|minor|A|0 2 3 5 7 8 10|A B C D E F G
+S|minor|A#|0 2 3 5 7 8 10|A# B# C# D# E# F# G#
+S|minor|Bb|0 2 3 5 7 8 10|Bb C Db Eb F Gb Ab
+S|minor|B|0 2 3 5 7 8 10|B C# D E F# G A
+S|major pentatonic|C|0 2 4 7 9|C D E G A
+S|major pentatonic|C#|0 2 4 7 9|C# D# E# G# A#
+S|major pentatonic|Db|0 2 4 7 9|Db Eb F Ab Bb
+S|major pentatonic|D|0 2 4 7 9|D E F# A B
+S|major pentatonic|D#|0 2 4 7 9|D# E# F## A# B#
+S|major pentatonic|Eb|0 2 4 7 9|Eb F G Bb C
+S|major pentatonic|E|0 2 4 7 9|E F# G# B C#
+S|major pentatonic|F|0 2 4 7 9|F G A C D
+S|major pentatonic|F#|0 2 4 7 9|F# G# A# C# D#
+S|major pentatonic|Gb|0 2 4 7 9|Gb Ab Bb Db Eb
+S|major pentatonic|G|0 2 4 7 9|G A B D E
+S|major pentatonic|G#|0 2 4 7 9|G# A# B# D# E#
+S|major pentatonic|Ab|0 2 4 7 9|Ab Bb C Eb F
+S|major pentatonic|A|0 2 4 7 9|A B C# E F#
+S|major pentatonic|A#|0 2 4 7 9|A# B# C## E# F##
+S|major pentatonic|Bb|0 2 4 7 9|Bb C D F G
+S|major pentatonic|B|0 2 4 7 9|B C# D# F# G#
+S|minor pentatonic|C|0 3 5 7 10|C Eb F G Bb
+S|minor pentatonic|C#|0 3 5 7 10|C# E F# G# B
+S|minor pentatonic|Db|0 3 5 7 10|Db Fb Gb Ab Cb
+S|minor pentatonic|D|0 3 5 7 10|D F G A C
+S|minor pentatonic|D#|0 3 5 7 10|D# F# G# A# C#
+S|minor pentatonic|Eb|0 3 5 7 10|Eb Gb Ab Bb Db
+S|minor pentatonic|E|0 3 5 7 10|E G A B D
+S|minor pentatonic|F|0 3 5 7 10|F Ab Bb C Eb
+S|minor pentatonic|F#|0 3 5 7 10|F# A B C# E
+S|minor pentatonic|Gb|0 3 5 7 10|Gb Bbb Cb Db Fb
+S|minor pentatonic|G|0 3 5 7 10|G Bb C D F
+S|minor pentatonic|G#|0 3 5 7 10|G# B C# D# F#
+S|minor pentatonic|Ab|0 3 5 7 10|Ab Cb Db Eb Gb
+S|minor pentatonic|A|0 3 5 7 10|A C D E G
+S|minor pentatonic|A#|0 3 5 7 10|A# C# D# E# G#
+S|minor pentatonic|Bb|0 3 5 7 10|Bb Db Eb F Ab
+S|minor pentatonic|B|0 3 5 7 10|B D E F# A
+S|harmonic minor|C|0 2 3 5 7 8 11|C D Eb F G Ab B
+S|harmonic minor|C#|0 2 3 5 7 8 11|C# D# E F# G# A B#
+S|harmonic minor|Db|0 2 3 5 7 8 11|Db Eb Fb Gb Ab Bbb C
+S|harmonic minor|D|0 2 3 5 7 8 11|D E F G A Bb C#
+S|harmonic minor|D#|0 2 3 5 7 8 11|D# E# F# G# A# B C##
+S|harmonic minor|Eb|0 2 3 5 7 8 11|Eb F Gb Ab Bb Cb D
+S|harmonic minor|E|0 2 3 5 7 8 11|E F# G A B C D#
+S|harmonic minor|F|0 2 3 5 7 8 11|F G Ab Bb C Db E
+S|harmonic minor|F#|0 2 3 5 7 8 11|F# G# A B C# D E#
+S|harmonic minor|Gb|0 2 3 5 7 8 11|Gb Ab Bbb Cb Db Ebb F
+S|harmonic minor|G|0 2 3 5 7 8 11|G A Bb C D Eb F#
+S|harmonic minor|G#|0 2 3 5 7 8 11|G# A# B C# D# E F##
+S|harmonic minor|Ab|0 2 3 5 7 8 11|Ab Bb Cb Db Eb Fb G
+S|harmonic minor|A|0 2 3 5 7 8 11|A B C D E F G#
+S|harmonic minor|A#|0 2 3 5 7 8 11|A# B# C# D# E# F# G##
+S|harmonic minor|Bb|0 2 3 5 7 8 11|Bb C Db Eb F Gb A
+S|harmonic minor|B|0 2 3 5 7 8 11|B C# D E F# G A#
+S|minor blues|C|0 3 5 6 7 10|C Eb F Gb G Bb
+S|minor blues|C#|0 3 5 6 7 10|C# E F# G G# B
+S|minor blues|Db|0 3 5 6 7 10|Db Fb Gb Abb Ab Cb
+S|minor blues|D|0 3 5 6 7 10|D F G Ab A C
+S|minor blues|D#|0 3 5 6 7 10|D# F# G# A A# C#
+S|minor blues|Eb|0 3 5 6 7 10|Eb Gb Ab Bbb Bb Db
+S|minor blues|E|0 3 5 6 7 10|E G A Bb B D
+S|minor blues|F|0 3 5 6 7 10|F Ab Bb Cb C Eb
+S|minor blues|F#|0 3 5 6 7 10|F# A B C C# E
+S|minor blues|Gb|0 3 5 6 7 10|Gb Bbb Cb Dbb Db Fb
+S|minor blues|G|0 3 5 6 7 10|G Bb C Db D F
+S|minor blues|G#|0 3 5 6 7 10|G# B C# D D# F#
+S|minor blues|Ab|0 3 5 6 7 10|Ab Cb Db Ebb Eb Gb
+S|minor blues|A|0 3 5 6 7 10|A C D Eb E G
+S|minor blues|A#|0 3 5 6 7 10|A# C# D# E E# G#
+S|minor blues|Bb|0 3 5 6 7 10|Bb Db Eb Fb F Ab
+S|minor blues|B|0 3 5 6 7 10|B D E F F# A
+S|dorian|C|0 2 3 5 7 9 10|C D Eb F G A Bb
+S|dorian|C#|0 2 3 5 7 9 10|C# D# E F# G# A# B
+S|dorian|Db|0 2 3 5 7 9 10|Db Eb Fb Gb Ab Bb Cb
+S|dorian|D|0 2 3 5 7 9 10|D E F G A B C
+S|dorian|D#|0 2 3 5 7 9 10|D# E# F# G# A# B# C#
+S|dorian|Eb|0 2 3 5 7 9 10|Eb F Gb Ab Bb C Db
+S|dorian|E|0 2 3 5 7 9 10|E F# G A B C# D
+S|dorian|F|0 2 3 5 7 9 10|F G Ab Bb C D Eb
+S|dorian|F#|0 2 3 5 7 9 10|F# G# A B C# D# E
+S|dorian|Gb|0 2 3 5 7 9 10|Gb Ab Bbb Cb Db Eb Fb
+S|dorian|G|0 2 3 5 7 9 10|G A Bb C D E F
+S|dorian|G#|0 2 3 5 7 9 10|G# A# B C# D# E# F#
+S|dorian|Ab|0 2 3 5 7 9 10|Ab Bb Cb Db Eb F Gb
+S|dorian|A|0 2 3 5 7 9 10|A B C D E F# G
+S|dorian|A#|0 2 3 5 7 9 10|A# B# C# D# E# F## G#
+S|dorian|Bb|0 2 3 5 7 9 10|Bb C Db Eb F G Ab
+S|dorian|B|0 2 3 5 7 9 10|B C# D E F# G# A
+S|phrygian|C|0 1 3 5 7 8 10|C Db Eb F G Ab Bb
+S|phrygian|C#|0 1 3 5 7 8 10|C# D E F# G# A B
+S|phrygian|Db|0 1 3 5 7 8 10|Db Ebb Fb Gb Ab Bbb Cb
+S|phrygian|D|0 1 3 5 7 8 10|D Eb F G A Bb C
+S|phrygian|D#|0 1 3 5 7 8 10|D# E F# G# A# B C#
+S|phrygian|Eb|0 1 3 5 7 8 10|Eb Fb Gb Ab Bb Cb Db
+S|phrygian|E|0 1 3 5 7 8 10|E F G A B C D
+S|phrygian|F|0 1 3 5 7 8 10|F Gb Ab Bb C Db Eb
+S|phrygian|F#|0 1 3 5 7 8 10|F# G A B C# D E
+S|phrygian|Gb|0 1 3 5 7 8 10|Gb Abb Bbb Cb Db Ebb Fb
+S|phrygian|G|0 1 3 5 7 8 10|G Ab Bb C D Eb F
+S|phrygian|G#|0 1 3 5 7 8 10|G# A B C# D# E F#
+S|phrygian|Ab|0 1 3 5 7 8 10|Ab Bbb Cb Db Eb Fb Gb
+S|phrygian|A|0 1 3 5 7 8 10|A Bb C D E F G
+S|phrygian|A#|0 1 3 5 7 8 10|A# B C# D# E# F# G#
+S|phrygian|Bb|0 1 3 5 7 8 10|Bb Cb Db Eb F Gb Ab
+S|phrygian|B|0 1 3 5 7 8 10|B C D E F# G A
+S|lydian|C|0 2 4 6 7 9 11|C D E F# G A B
+S|lydian|C#|0 2 4 6 7 9 11|C# D# E# F## G# A# B#
+S|lydian|Db|0 2 4 6 7 9 11|Db Eb F G Ab Bb C
+S|lydian|D|0 2 4 6 7 9 11|D E F# G# A B C#
+S|lydian|D#|0 2 4 6 7 9 11|D# E# F## G## A# B# C##
+S|lydian|Eb|0 2 4 6 7 9 11|Eb F G A Bb C D
+S|lydian|E|0 2 4 6 7 9 11|E F# G# A# B C# D#
+S|lydian|F|0 2 4 6 7 9 11|F G A B C D E
+S|lydian|F#|0 2 4 6 7 9 11|F# G# A# B# C# D# E#
+S|lydian|Gb|0 2 4 6 7 9 11|Gb Ab Bb C Db Eb F
+S|lydian|G|0 2 4 6 7 9 11|G A B C# D E F#
+S|lydian|G#|0 2 4 6 7 9 11|G# A# B# C## D# E# F##
+S|lydian|Ab|0 2 4 6 7 9 11|Ab Bb C D Eb F G
+S|lydian|A|0 2 4 6 7 9 11|A B C# D# E F# G#
+S|lydian|A#|0 2 4 6 7 9 11|A# B# C## D## E# F## G##
+S|lydian|Bb|0 2 4 6 7 9 11|Bb C D E F G A
+S|lydian|B|0 2 4 6 7 9 11|B C# D# E# F# G# A#
+S|mixolydian|C|0 2 4 5 7 9 10|C D E F G A Bb
+S|mixolydian|C#|0 2 4 5 7 9 10|C# D# E# F# G# A# B
+S|mixolydian|Db|0 2 4 5 7 9 10|Db Eb F Gb Ab Bb Cb
+S|mixolydian|D|0 2 4 5 7 9 10|D E F# G A B C
+S|mixolydian|D#|0 2 4 5 7 9 10|D# E# F## G# A# B# C#
+S|mixolydian|Eb|0 2 4 5 7 9 10|Eb F G Ab Bb C Db
+S|mixolydian|E|0 2 4 5 7 9 10|E F# G# A B C# D
+S|mixolydian|F|0 2 4 5 7 9 10|F G A Bb C D Eb
+S|mixolydian|F#|0 2 4 5 7 9 10|F# G# A# B C# D# E
+S|mixolydian|Gb|0 2 4 5 7 9 10|Gb Ab Bb Cb Db Eb Fb
+S|mixolydian|G|0 2 4 5 7 9 10|G A B C D E F
+S|mixolydian|G#|0 2 4 5 7 9 10|G# A# B# C# D# E# F#
+S|mixolydian|Ab|0 2 4 5 7 9 10|Ab Bb C Db Eb F Gb
+S|mixolydian|A|0 2 4 5 7 9 10|A B C# D E F# G
+S|mixolydian|A#|0 2 4 5 7 9 10|A# B# C## D# E# F## G#
+S|mixolydian|Bb|0 2 4 5 7 9 10|Bb C D Eb F G Ab
+S|mixolydian|B|0 2 4 5 7 9 10|B C# D# E F# G# A
+S|locrian|C|0 1 3 5 6 8 10|C Db Eb F Gb Ab Bb
+S|locrian|C#|0 1 3 5 6 8 10|C# D E F# G A B
+S|locrian|Db|0 1 3 5 6 8 10|Db Ebb Fb Gb Abb Bbb Cb
+S|locrian|D|0 1 3 5 6 8 10|D Eb F G Ab Bb C
+S|locrian|D#|0 1 3 5 6 8 10|D# E F# G# A B C#
+S|locrian|Eb|0 1 3 5 6 8 10|Eb Fb Gb Ab Bbb Cb Db
+S|locrian|E|0 1 3 5 6 8 10|E F G A Bb C D
+S|locrian|F|0 1 3 5 6 8 10|F Gb Ab Bb Cb Db Eb
+S|locrian|F#|0 1 3 5 6 8 10|F# G A B C D E
+S|locrian|Gb|0 1 3 5 6 8 10|Gb Abb Bbb Cb Dbb Ebb Fb
+S|locrian|G|0 1 3 5 6 8 10|G Ab Bb C Db Eb F
+S|locrian|G#|0 1 3 5 6 8 10|G# A B C# D E F#
+S|locrian|Ab|0 1 3 5 6 8 10|Ab Bbb Cb Db Ebb Fb Gb
+S|locrian|A|0 1 3 5 6 8 10|A Bb C D Eb F G
+S|locrian|A#|0 1 3 5 6 8 10|A# B C# D# E F# G#
+S|locrian|Bb|0 1 3 5 6 8 10|Bb Cb Db Eb Fb Gb Ab
+S|locrian|B|0 1 3 5 6 8 10|B C D E F G A
+S|melodic minor|C|0 2 3 5 7 9 11|C D Eb F G A B
+S|melodic minor|C#|0 2 3 5 7 9 11|C# D# E F# G# A# B#
+S|melodic minor|Db|0 2 3 5 7 9 11|Db Eb Fb Gb Ab Bb C
+S|melodic minor|D|0 2 3 5 7 9 11|D E F G A B C#
+S|melodic minor|D#|0 2 3 5 7 9 11|D# E# F# G# A# B# C##
+S|melodic minor|Eb|0 2 3 5 7 9 11|Eb F Gb Ab Bb C D
+S|melodic minor|E|0 2 3 5 7 9 11|E F# G A B C# D#
+S|melodic minor|F|0 2 3 5 7 9 11|F G Ab Bb C D E
+S|melodic minor|F#|0 2 3 5 7 9 11|F# G# A B C# D# E#
+S|melodic minor|Gb|0 2 3 5 7 9 11|Gb Ab Bbb Cb Db Eb F
+S|melodic minor|G|0 2 3 5 7 9 11|G A Bb C D E F#
+S|melodic minor|G#|0 2 3 5 7 9 11|G# A# B C# D# E# F##
+S|melodic minor|Ab|0 2 3 5 7 9 11|Ab Bb Cb Db Eb F G
+S|melodic minor|A|0 2 3 5 7 9 11|A B C D E F# G#
+S|melodic minor|A#|0 2 3 5 7 9 11|A# B# C# D# E# F## G##
+S|melodic minor|Bb|0 2 3 5 7 9 11|Bb C Db Eb F G A
+S|melodic minor|B|0 2 3 5 7 9 11|B C# D E F# G# A#
+S|altered|C|0 1 3 4 6 8 10|C Db D# E F# Ab Bb
+S|altered|C#|0 1 3 4 6 8 10|C# D D## E# F## A B
+S|altered|Db|0 1 3 4 6 8 10|Db Ebb E F G Bbb Cb
+S|altered|D|0 1 3 4 6 8 10|D Eb E# F# G# Bb C
+S|altered|D#|0 1 3 4 6 8 10|D# E E## F## G## B C#
+S|altered|Eb|0 1 3 4 6 8 10|Eb Fb F# G A Cb Db
+S|altered|E|0 1 3 4 6 8 10|E F F## G# A# C D
+S|altered|F|0 1 3 4 6 8 10|F Gb G# A B Db Eb
+S|altered|F#|0 1 3 4 6 8 10|F# G G## A# B# D E
+S|altered|Gb|0 1 3 4 6 8 10|Gb Abb A Bb C Ebb Fb
+S|altered|G|0 1 3 4 6 8 10|G Ab A# B C# Eb F
+S|altered|G#|0 1 3 4 6 8 10|G# A A## B# C## E F#
+S|altered|Ab|0 1 3 4 6 8 10|Ab Bbb B C D Fb Gb
+S|altered|A|0 1 3 4 6 8 10|A Bb B# C# D# F G
+S|altered|A#|0 1 3 4 6 8 10|A# B B## C## D## F# G#
+S|altered|Bb|0 1 3 4 6 8 10|Bb Cb C# D E Gb Ab
+S|altered|B|0 1 3 4 6 8 10|B C C## D# E# G A
+S|lydian dominant|C|0 2 4 6 7 9 10|C D E F# G A Bb
+S|lydian dominant|C#|0 2 4 6 7 9 10|C# D# E# F## G# A# B
+S|lydian dominant|Db|0 2 4 6 7 9 10|Db Eb F G Ab Bb Cb
+S|lydian dominant|D|0 2 4 6 7 9 10|D E F# G# A B C
+S|lydian dominant|D#|0 2 4 6 7 9 10|D# E# F## G## A# B# C#
+S|lydian dominant|Eb|0 2 4 6 7 9 10|Eb F G A Bb C Db
+S|lydian dominant|E|0 2 4 6 7 9 10|E F# G# A# B C# D
+S|lydian dominant|F|0 2 4 6 7 9 10|F G A B C D Eb
+S|lydian dominant|F#|0 2 4 6 7 9 10|F# G# A# B# C# D# E
+S|lydian dominant|Gb|0 2 4 6 7 9 10|Gb Ab Bb C Db Eb Fb
+S|lydian dominant|G|0 2 4 6 7 9 10|G A B C# D E F
+S|lydian dominant|G#|0 2 4 6 7 9 10|G# A# B# C## D# E# F#
+S|lydian dominant|Ab|0 2 4 6 7 9 10|Ab Bb C D Eb F Gb
+S|lydian dominant|A|0 2 4 6 7 9 10|A B C# D# E F# G
+S|lydian dominant|A#|0 2 4 6 7 9 10|A# B# C## D## E# F## G#
+S|lydian dominant|Bb|0 2 4 6 7 9 10|Bb C D E F G Ab
+S|lydian dominant|B|0 2 4 6 7 9 10|B C# D# E# F# G# A
+S|whole tone|C|0 2 4 6 8 10|C D E F# G# A#
+S|whole tone|C#|0 2 4 6 8 10|C# D# E# F## G## A##
+S|whole tone|Db|0 2 4 6 8 10|Db Eb F G A B
+S|whole tone|D|0 2 4 6 8 10|D E F# G# A# B#
+S|whole tone|D#|0 2 4 6 8 10|D# E# F## G## A## B##
+S|whole tone|Eb|0 2 4 6 8 10|Eb F G A B C#
+S|whole tone|E|0 2 4 6 8 10|E F# G# A# B# C##
+S|whole tone|F|0 2 4 6 8 10|F G A B C# D#
+S|whole tone|F#|0 2 4 6 8 10|F# G# A# B# C## D##
+S|whole tone|Gb|0 2 4 6 8 10|Gb Ab Bb C D E
+S|whole tone|G|0 2 4 6 8 10|G A B C# D# E#
+S|whole tone|G#|0 2 4 6 8 10|G# A# B# C## D## E##
+S|whole tone|Ab|0 2 4 6 8 10|Ab Bb C D E F#
+S|whole tone|A|0 2 4 6 8 10|A B C# D# E# F##
+S|whole tone|A#|0 2 4 6 8 10|A# B# C## D## E## F###
+S|whole tone|Bb|0 2 4 6 8 10|Bb C D E F# G#
+S|whole tone|B|0 2 4 6 8 10|B C# D# E# F## G##
+S|half-whole diminished|C|0 1 3 4 6 7 9 10|C Db Eb E F# G A Bb
+S|half-whole diminished|C#|0 1 3 4 6 7 9 10|C# D E E# F## G# A# B
+S|half-whole diminished|Db|0 1 3 4 6 7 9 10|Db Ebb Fb F G Ab Bb Cb
+S|half-whole diminished|D|0 1 3 4 6 7 9 10|D Eb F F# G# A B C
+S|half-whole diminished|D#|0 1 3 4 6 7 9 10|D# E F# F## G## A# B# C#
+S|half-whole diminished|Eb|0 1 3 4 6 7 9 10|Eb Fb Gb G A Bb C Db
+S|half-whole diminished|E|0 1 3 4 6 7 9 10|E F G G# A# B C# D
+S|half-whole diminished|F|0 1 3 4 6 7 9 10|F Gb Ab A B C D Eb
+S|half-whole diminished|F#|0 1 3 4 6 7 9 10|F# G A A# B# C# D# E
+S|half-whole diminished|Gb|0 1 3 4 6 7 9 10|Gb Abb Bbb Bb C Db Eb Fb
+S|half-whole diminished|G|0 1 3 4 6 7 9 10|G Ab Bb B C# D E F
+S|half-whole diminished|G#|0 1 3 4 6 7 9 10|G# A B B# C## D# E# F#
+S|half-whole diminished|Ab|0 1 3 4 6 7 9 10|Ab Bbb Cb C D Eb F Gb
+S|half-whole diminished|A|0 1 3 4 6 7 9 10|A Bb C C# D# E F# G
+S|half-whole diminished|A#|0 1 3 4 6 7 9 10|A# B C# C## D## E# F## G#
+S|half-whole diminished|Bb|0 1 3 4 6 7 9 10|Bb Cb Db D E F G Ab
+S|half-whole diminished|B|0 1 3 4 6 7 9 10|B C D D# E# F# G# A
+S|diminished|C|0 2 3 5 6 8 9 11|C D Eb F Gb Ab A B
+S|diminished|C#|0 2 3 5 6 8 9 11|C# D# E F# G A A# B#
+S|diminished|Db|0 2 3 5 6 8 9 11|Db Eb Fb Gb Abb Bbb Bb C
+S|diminished|D|0 2 3 5 6 8 9 11|D E F G Ab Bb B C#
+S|diminished|D#|0 2 3 5 6 8 9 11|D# E# F# G# A B B# C##
+S|diminished|Eb|0 2 3 5 6 8 9 11|Eb F Gb Ab Bbb Cb C D
+S|diminished|E|0 2 3 5 6 8 9 11|E F# G A Bb C C# D#
+S|diminished|F|0 2 3 5 6 8 9 11|F G Ab Bb Cb Db D E
+S|diminished|F#|0 2 3 5 6 8 9 11|F# G# A B C D D# E#
+S|diminished|Gb|0 2 3 5 6 8 9 11|Gb Ab Bbb Cb Dbb Ebb Eb F
+S|diminished|G|0 2 3 5 6 8 9 11|G A Bb C Db Eb E F#
+S|diminished|G#|0 2 3 5 6 8 9 11|G# A# B C# D E E# F##
+S|diminished|Ab|0 2 3 5 6 8 9 11|Ab Bb Cb Db Ebb Fb F G
+S|diminished|A|0 2 3 5 6 8 9 11|A B C D Eb F F# G#
+S|diminished|A#|0 2 3 5 6 8 9 11|A# B# C# D# E F# F## G##
+S|diminished|Bb|0 2 3 5 6 8 9 11|Bb C Db Eb Fb Gb G A
+S|diminished|B|0 2 3 5 6 8 9 11|B C# D E F G G# A#
+S|phrygian dominant|C|0 1 4 5 7 8 10|C Db E F G Ab Bb
+S|phrygian dominant|C#|0 1 4 5 7 8 10|C# D E# F# G# A B
+S|phrygian dominant|Db|0 1 4 5 7 8 10|Db Ebb F Gb Ab Bbb Cb
+S|phrygian dominant|D|0 1 4 5 7 8 10|D Eb F# G A Bb C
+S|phrygian dominant|D#|0 1 4 5 7 8 10|D# E F## G# A# B C#
+S|phrygian dominant|Eb|0 1 4 5 7 8 10|Eb Fb G Ab Bb Cb Db
+S|phrygian dominant|E|0 1 4 5 7 8 10|E F G# A B C D
+S|phrygian dominant|F|0 1 4 5 7 8 10|F Gb A Bb C Db Eb
+S|phrygian dominant|F#|0 1 4 5 7 8 10|F# G A# B C# D E
+S|phrygian dominant|Gb|0 1 4 5 7 8 10|Gb Abb Bb Cb Db Ebb Fb
+S|phrygian dominant|G|0 1 4 5 7 8 10|G Ab B C D Eb F
+S|phrygian dominant|G#|0 1 4 5 7 8 10|G# A B# C# D# E F#
+S|phrygian dominant|Ab|0 1 4 5 7 8 10|Ab Bbb C Db Eb Fb Gb
+S|phrygian dominant|A|0 1 4 5 7 8 10|A Bb C# D E F G
+S|phrygian dominant|A#|0 1 4 5 7 8 10|A# B C## D# E# F# G#
+S|phrygian dominant|Bb|0 1 4 5 7 8 10|Bb Cb D Eb F Gb Ab
+S|phrygian dominant|B|0 1 4 5 7 8 10|B C D# E F# G A

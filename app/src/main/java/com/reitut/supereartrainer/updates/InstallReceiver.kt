@@ -1,0 +1,23 @@
+package com.reitut.supereartrainer.updates
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageInstaller
+import com.reitut.supereartrainer.App
+
+class InstallReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val state = (context.applicationContext as? App ?: return).updater.state
+        when (intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
+            PackageInstaller.STATUS_SUCCESS -> state.value = UpdateState.UpToDate
+            PackageInstaller.STATUS_PENDING_USER_ACTION -> {
+                @Suppress("DEPRECATION")
+                val confirm = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT) ?: return
+                context.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+            PackageInstaller.STATUS_FAILURE_ABORTED -> state.value = UpdateState.Failed("The update was cancelled.")
+            else -> state.value = UpdateState.Failed("Android could not install the update.")
+        }
+    }
+}
