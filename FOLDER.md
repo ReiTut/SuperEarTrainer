@@ -15,6 +15,8 @@ Each folder explains itself in its own `FOLDER.md`: what it does, its files, its
 | Settings screen | `settings/` |
 | Sound files, icons, manifest | `app/src/main/` |
 | Making or checking sound files | `tools/samples/` |
+| README screenshots | `docs/screenshots/` |
+| Automatic tests on GitHub | `.github/` |
 
 The code folders are in [app/src/main/java/com/reitut/supereartrainer](app/src/main/java/com/reitut/supereartrainer/FOLDER.md). Tests use the same folder names under `app/src/test`.
 
