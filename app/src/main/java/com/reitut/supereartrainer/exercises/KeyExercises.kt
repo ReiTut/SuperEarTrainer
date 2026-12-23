@@ -1,10 +1,10 @@
 package com.reitut.supereartrainer.exercises
 
 import com.reitut.supereartrainer.theory.CHORDS
-import com.reitut.supereartrainer.theory.PITCH_CLASSES
 import com.reitut.supereartrainer.theory.Pattern
 import com.reitut.supereartrainer.theory.SCALES
 import com.reitut.supereartrainer.theory.keyName
+import com.reitut.supereartrainer.theory.noteName
 import kotlin.math.abs
 import kotlin.random.Random
 
@@ -104,15 +104,15 @@ internal fun melody(level: Int, r: Random): Question {
     val setup = playChords(tonic, if (level >= 5) listOf(if (minor) "i" else "I") else cadence(minor), 0.7)
     val start = setup.maxOf { it.start + it.length } + 0.3
     val step = listOf(0.75, 0.7, 0.62, 0.55, 0.48, 0.38)[level - 1]
-    val labels = midis.map { PITCH_CLASSES[it % 12] }
+    val labels = midis.map(::noteName)
+    val outside = if (level >= 5) 1 else 0 // chromatic notes can go just past the scale
     return Question(
-        prompt = "${keyName(tonic, minor)}. Enter the notes after the first one.",
-        options = if (level <= 2) ladder.map { PITCH_CLASSES[it % 12] } else PITCH_CLASSES,
+        prompt = "${keyName(tonic, minor)}. Which notes follow?",
+        options = (if (level <= 2) ladder else (ladder.first() - outside..ladder.last() + outside).toList()).map(::noteName),
         answer = labels.drop(1),
         notes = setup + midis.mapIndexed { i, m -> Note(m, start + i * step, if (i == midis.lastIndex) 1.2 else step) },
         reveal = "The melody was ${labels.joinToString("  ")}",
         given = labels.first(),
         keyboard = true,
-        firstNote = midis.first(),
     )
 }

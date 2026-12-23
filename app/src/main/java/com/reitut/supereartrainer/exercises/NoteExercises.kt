@@ -2,36 +2,32 @@ package com.reitut.supereartrainer.exercises
 
 import com.reitut.supereartrainer.theory.CHORDS
 import com.reitut.supereartrainer.theory.INTERVALS
-import com.reitut.supereartrainer.theory.PITCH_CLASSES
 import com.reitut.supereartrainer.theory.SCALES
 import com.reitut.supereartrainer.theory.Tone
+import com.reitut.supereartrainer.theory.noteName
 import com.reitut.supereartrainer.theory.spellAll
 import kotlin.random.Random
 
 internal fun pitch(level: Int, r: Random): Question {
     // The first note can be any note. The choices move with it, so a level is equally hard from every start.
-    val first = (48..72).random(r)
+    // They are exact notes and span two octaves at most: more would not fit on the five frets shown.
+    val first = (if (level < 5) 48..72 else 52..71).random(r)
     val steps = when (level) {
         1 -> listOf(0, 4, 7)
         2 -> listOf(0, 2, 4, 5, 7)
         3 -> listOf(0, 2, 4, 5, 7, 9, 11)
-        else -> (0..11).toList()
+        4 -> (0..11).toList()
+        else -> (-12..12).toList()
     }
-    val note = when (level) {
-        5 -> (48..83).random(r)
-        6 -> (LOWEST_NOTE..HIGHEST_NOTE).random(r)
-        else -> first + steps.random(r)
-    }
+    val note = first + steps.random(r)
     val compare = level < 6
     return Question(
-        prompt = if (compare) "First note: ${PITCH_CLASSES[first % 12]}. Which note follows?" else "Which note is this?",
-        options = steps.map { PITCH_CLASSES[(first + it) % 12] },
-        answer = listOf(PITCH_CLASSES[note % 12]),
+        prompt = if (compare) "After ${noteName(first)}, which note?" else "Which note is this?",
+        options = steps.map { noteName(first + it) },
+        answer = listOf(noteName(note)),
         notes = if (compare) listOf(Note(first, 0.0, 0.9), Note(note, 1.3, 1.8)) else listOf(Note(note, 0.0, 2.0)),
-        // Only the name is asked: the piano has one octave, and the neck may not reach the note that played.
-        reveal = "${PITCH_CLASSES[note % 12]}, in any octave",
+        reveal = noteName(note),
         keyboard = true,
-        firstNote = if (compare) first else null,
     )
 }
 

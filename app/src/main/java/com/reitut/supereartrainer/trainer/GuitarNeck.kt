@@ -22,21 +22,21 @@ import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import com.reitut.supereartrainer.Session
 import com.reitut.supereartrainer.design.LocalAnswerColors
-import com.reitut.supereartrainer.theory.PITCH_CLASSES
+import com.reitut.supereartrainer.theory.noteName
 
 /** Open strings in standard tuning as MIDI notes, from string 1 (high E, drawn on top) to string 6 (low E). */
 internal val OPEN_STRINGS = listOf(64, 59, 55, 50, 45, 40)
-/** Any five neighbouring frets hold all twelve notes, so five are enough to answer on. */
+/** Five neighbouring frets hold every note over more than two octaves, enough for the choices of any question. */
 internal const val FRETS_SHOWN = 5
 
-/** First fret of the section that holds [firstNote]: 0 (open strings), 5, 10 or 15. */
-internal fun sectionStart(firstNote: Int?): Int {
-    val fret = (firstNote ?: 0) - OPEN_STRINGS[0]
-    return if (fret < 0) 0 else fret / FRETS_SHOWN * FRETS_SHOWN
+/** First fret of the lowest section that holds all [options]: 0 (open strings), 5, 10 or 15. */
+internal fun sectionStart(options: List<String>) = (0..15 step FRETS_SHOWN).first { start ->
+    val shown = OPEN_STRINGS.indices.flatMap { string -> (start until start + FRETS_SHOWN).map { neckNote(string, it) } }
+    shown.containsAll(options)
 }
 
-/** [string] is 0 for the high E; [fret] is 0 for the open string. */
-internal fun neckNote(string: Int, fret: Int) = PITCH_CLASSES[(OPEN_STRINGS[string] + fret) % 12]
+/** The exact note, such as "E4". [string] is 0 for the high E; [fret] is 0 for the open string. */
+internal fun neckNote(string: Int, fret: Int) = noteName(OPEN_STRINGS[string] + fret)
 
 internal val STRING_GAP = 44.dp
 private val FRET_NUMBERS = 26.dp
@@ -44,11 +44,11 @@ private val FRET_NUMBERS = 26.dp
 /** String spacing that fits the whole neck in [height], but never too small to tap. */
 internal fun stringGapFor(height: Dp) = ((height - FRET_NUMBERS) / OPEN_STRINGS.size).coerceIn(30.dp, STRING_GAP)
 
-/** The five frets around the first note, as wide as the screen. A note counts on any string. */
+/** The five frets that hold the choices, as wide as the screen. The same note can be on more than one string. */
 @Composable
 internal fun GuitarNeck(session: Session, stringGap: Dp = STRING_GAP, onPick: (String) -> Unit) {
     val density = LocalDensity.current
-    val start = sectionStart(session.question.firstNote)
+    val start = sectionStart(session.question.options)
     val frets = start until start + FRETS_SHOWN
     // The spots have a fixed size, so very large text would not fit. Screen readers get the full name.
     CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(if (stringGap < STRING_GAP) 1f else 1.2f))) {
@@ -82,7 +82,7 @@ private fun Spot(session: Session, name: String, string: Int, fret: Int, oneLine
     Surface(
         onClick = { onPick(name) },
         enabled = !session.checked,
-        modifier = modifier.padding(8.dp, 3.dp)
+        modifier = modifier.padding(if (oneLine) 3.dp else 8.dp, 3.dp)
             .semantics { contentDescription = "${name.replace("/", " or ")}, string ${string + 1}, ${if (fret == 0) "open" else "fret $fret"}" }
             .describe(mark),
         shape = MaterialTheme.shapes.small,

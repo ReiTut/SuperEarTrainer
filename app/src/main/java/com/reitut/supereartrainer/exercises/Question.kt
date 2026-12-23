@@ -10,6 +10,7 @@ data class Note(val midi: Int, val start: Double, val length: Double, val cents:
 
 data class Question(
     val prompt: String,
+    /** With [keyboard], exact notes from low to high, such as "E4". */
     val options: List<String>,
     /** What the user must enter, in order. One entry for a simple choice. */
     val answer: List<String>,
@@ -19,8 +20,6 @@ data class Question(
     /** First item of a sequence, shown up front. */
     val given: String? = null,
     val keyboard: Boolean = false,
-    /** MIDI number of the first note, when the screen names it. Shows where on the guitar neck to look. */
-    val firstNote: Int? = null,
 )
 
 fun newQuestion(mode: Mode, level: Int, previous: Question? = null, random: Random = Random): Question {

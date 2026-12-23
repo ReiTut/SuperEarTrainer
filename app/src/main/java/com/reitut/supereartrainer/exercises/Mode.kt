@@ -12,7 +12,7 @@ val LEVELS = listOf("Beginner", "Novice", "Intermediate", "Advanced", "Expert", 
 enum class Mode(val title: String, val glyph: String, val blurb: String, val levels: List<String>) {
     PITCH("Pitch", "A", "Name a single note", listOf(
         "The first note, its 3rd or its 5th", "The first five notes of a major scale", "A whole major scale",
-        "All 12 notes in one octave", "All 12 notes over three octaves", "Full range, with no first note to compare",
+        "All 12 notes in one octave", "Up to an octave above or below the first note", "Full range, with no first note to compare",
     )),
     INTERVALS("Intervals", "P5", "Measure the distance between two notes", listOf(
         "Major 3rd, 5th and octave", "Adds minor 3rd and 4th", "Adds 2nds and major 6th, up and down",
