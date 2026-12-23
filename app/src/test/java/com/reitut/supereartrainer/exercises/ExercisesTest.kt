@@ -61,6 +61,7 @@ class ExercisesTest {
             for (q in questions(Mode.INTERVALS, level)) {
                 val size = kotlin.math.abs(q.notes[0].midi - q.notes[1].midi)
                 assertEquals(size, INTERVALS.first { it.name == q.answer[0] }.semitones[0])
+                assertTrue("too low for a phone speaker: $q", q.notes.all { it.midi >= 60 })
             }
             for (q in questions(Mode.CHORDS, level)) {
                 val block = q.notes.filter { it.start == q.notes.last().start }.map { it.midi % 12 }.toSet()

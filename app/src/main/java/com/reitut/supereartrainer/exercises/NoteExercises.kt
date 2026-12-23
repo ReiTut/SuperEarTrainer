@@ -40,7 +40,8 @@ internal fun interval(level: Int, r: Random): Question {
         else -> (1..21).toList()
     }
     val chosen = INTERVALS[pool.random(r) - 1]
-    val low = (48..minOf(67, HIGHEST_NOTE - chosen.semitones[0])).random(r)
+    // Nothing below middle C: a phone speaker barely plays lower notes, so the higher one seemed to sound alone.
+    val low = (60..minOf(72, HIGHEST_NOTE - chosen.semitones[0])).random(r)
     val high = low + chosen.semitones[0]
     val (lowName, highName) = spellAll(low, listOf(Tone(0, 0)) + chosen.tones)
     val shape = when (level) { 1, 2 -> 0; 3, 4 -> r.nextInt(2); else -> r.nextInt(3) }
