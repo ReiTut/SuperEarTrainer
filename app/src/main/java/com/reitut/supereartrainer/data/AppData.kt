@@ -8,6 +8,9 @@ import kotlinx.serialization.Serializable
 
 enum class ThemeChoice(val title: String) { SYSTEM("System"), LIGHT("Light"), DARK("Dark") }
 
+/** Where the user enters notes. Separate from the instrument that plays. */
+enum class NoteInput(val title: String) { PIANO("Piano keys"), GUITAR("Guitar neck") }
+
 @Serializable
 data class Tally(val correct: Int = 0, val total: Int = 0)
 
@@ -39,6 +42,7 @@ data class AppData(
     val version: Int = 0,
     val theme: ThemeChoice = ThemeChoice.SYSTEM,
     val instrument: Instrument = Instrument.PIANO,
+    val noteInput: NoteInput = NoteInput.PIANO,
     val autoUpdate: Boolean = true,
     val progress: Map<Mode, Progress> = emptyMap(),
 ) {

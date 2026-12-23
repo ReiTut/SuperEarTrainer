@@ -7,9 +7,17 @@ import org.junit.Test
 
 class StoreTest {
     @Test fun backupRoundTrip() {
-        val data = AppData(theme = ThemeChoice.DARK, instrument = Instrument.GUITAR, autoUpdate = false,
+        val data = AppData(theme = ThemeChoice.DARK, instrument = Instrument.GUITAR, noteInput = NoteInput.GUITAR, autoUpdate = false,
             progress = mapOf(Mode.CHORDS to Progress(3, 4, 21, mapOf(1 to Tally(9, 12), 3 to Tally(4, 4)))))
         assertEquals(data, decode(encode(data)).copy(app = "", version = 0))
+    }
+
+    /** Written by version 1.0.1, before the guitar neck existed. */
+    @Test fun readsDataFromOlderVersions() {
+        val old = """{"app":"SuperEarTrainer","version":1,"theme":"LIGHT","instrument":"GUITAR","progress":{"PITCH":{"level":4,"streak":3,"bestStreak":9,"byLevel":{"4":{"correct":7,"total":10}}}}}"""
+        val data = decode(old)
+        assertEquals(NoteInput.PIANO, data.noteInput)
+        assertEquals(Progress(4, 3, 9, mapOf(4 to Tally(7, 10))), data.of(Mode.PITCH))
     }
 
     @Test fun rejectsFilesThatAreNotGoodBackups() {
