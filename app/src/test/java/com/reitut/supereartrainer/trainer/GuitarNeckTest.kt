@@ -1,5 +1,6 @@
 package com.reitut.supereartrainer.trainer
 
+import androidx.compose.ui.unit.dp
 import com.reitut.supereartrainer.Session
 import com.reitut.supereartrainer.exercises.LEVELS
 import com.reitut.supereartrainer.exercises.Mode
@@ -44,12 +45,25 @@ class GuitarNeckTest {
             val random = Random(level)
             repeat(1000) {
                 val q = newQuestion(mode, level, random = random)
-                val start = sectionStart(q.options).also { starts += it }
-                val names = OPEN_STRINGS.indices.flatMap { s -> (start until start + FRETS_SHOWN).map { neckNote(s, it) } }
-                assertTrue("$mode $level from fret $start", names.containsAll(q.options + q.answer + listOfNotNull(q.given)))
+                val used = usedFrets(q.options).also { starts += it.first }
+                val shown = shownFrets(used)
+                assertEquals(13, shown.count())
+                assertTrue("$used on $shown", shown.first <= used.first && used.last <= shown.last)
+                val names = OPEN_STRINGS.indices.flatMap { s -> used.map { neckNote(s, it) } }
+                assertTrue("$mode $level on frets $used", names.containsAll(q.options + q.answer + listOfNotNull(q.given)))
                 assertTrue("$mode $level ${q.options}", q.options.map { it.last() }.toSet().size <= 3)
             }
         }
-        assertEquals(setOf(0, 5, 10, 15), starts)
+        assertEquals(setOf(0, 5, 8, 10, 15), starts)
+    }
+
+    @Test fun theUsedFretsStayWideEnoughToTap() {
+        fun widths(width: Int, used: IntRange) = fretEdges(0..12, used, width.dp).zipWithNext { a, b -> (b - a) * width }
+        for (used in listOf(0..4, 5..9, 8..12)) {
+            val phone = widths(371, used)
+            assertEquals(371f, phone.sum(), 0.1f)
+            phone.forEachIndexed { fret, width -> if (fret in used) assertTrue("$width", width >= 48) else assertTrue("$width", width in 12f..20f) }
+            widths(1200, used).forEach { assertEquals(1200 / 13f, it, 0.1f) }
+        }
     }
 }
