@@ -26,7 +26,7 @@ sealed interface UpdateState {
     data object UpToDate : UpdateState
     data class Downloading(val version: String, val percent: Int) : UpdateState
     data class Ready(val version: String, val apk: File) : UpdateState
-    data object Installing : UpdateState
+    data class Installing(val ready: Ready) : UpdateState
     data class Failed(val message: String) : UpdateState
 }
 
@@ -112,7 +112,7 @@ class Updater(private val context: Context) {
 
     /** Hands the file to Android, which checks that the signing key matches the installed app. */
     suspend fun install(ready: UpdateState.Ready) = withContext(Dispatchers.IO) {
-        state.value = UpdateState.Installing
+        state.value = UpdateState.Installing(ready)
         try {
             val installer = context.packageManager.packageInstaller
             val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)

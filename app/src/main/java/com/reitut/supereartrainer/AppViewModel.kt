@@ -22,6 +22,7 @@ import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -29,6 +30,8 @@ import kotlinx.coroutines.withContext
 
 class App : Application() {
     val updater by lazy { Updater(this) }
+    /** For the updater. Work tied to a screen stops when the screen closes, which would leave the updater busy for ever. */
+    val scope = MainScope()
 }
 
 /** The question on screen and what the user entered so far. */
@@ -57,9 +60,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (data.autoUpdate) checkForUpdate()
     }
 
-    fun checkForUpdate() { viewModelScope.launch { updater.check() } }
+    fun checkForUpdate() { getApplication<App>().scope.launch { updater.check() } }
 
-    fun installUpdate(ready: UpdateState.Ready) { viewModelScope.launch { updater.install(ready) } }
+    fun installUpdate(ready: UpdateState.Ready) { getApplication<App>().scope.launch { updater.install(ready) } }
 
     fun change(new: AppData) {
         data = new
