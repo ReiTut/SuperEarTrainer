@@ -81,7 +81,7 @@ fun SettingsScreen(model: AppViewModel) {
                         UpdateState.UpToDate -> "Version ${BuildConfig.VERSION_NAME} is the latest."
                         is UpdateState.Downloading -> "Downloading version ${u.version}: ${u.percent}%"
                         is UpdateState.Ready -> "Version ${u.version} is ready to install."
-                        UpdateState.Installing -> "Installing…"
+                        is UpdateState.Installing -> "Installing…"
                         is UpdateState.Failed -> u.message
                     },
                     Modifier.padding(vertical = 12.dp),

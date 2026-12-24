@@ -150,7 +150,7 @@ private fun Buttons(model: AppViewModel, session: Session, height: Dp, modifier:
 @Composable
 private fun StreakBar(progress: Progress) {
     val step = if (progress.streak > 0 && progress.streak % STREAK_GOAL == 0) STREAK_GOAL else progress.streak % STREAK_GOAL
-    Column(Modifier.fillMaxWidth().widthIn(max = 560.dp).padding(top = 4.dp)) {
+    Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(top = 4.dp)) {
         Row(Modifier.clearAndSetSemantics { contentDescription = "Streak ${progress.streak}, best ${progress.bestStreak}" }) {
             Text("Streak ${progress.streak}", Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
             Text("Best ${progress.bestStreak}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)

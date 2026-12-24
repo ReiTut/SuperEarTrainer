@@ -26,7 +26,7 @@ class Player(private val context: Context) {
 
     @Synchronized
     fun play(pcm: ShortArray) {
-        stop()
+        track?.release() // not stop(): giving up the focus here would start the other app's music for a moment
         audio.requestAudioFocus(focus)
         val format = AudioFormat.Builder().setSampleRate(SAMPLE_RATE)
             .setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()
