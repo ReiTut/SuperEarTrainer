@@ -20,7 +20,7 @@ class AudioTest {
     /** Normalised autocorrelation over the whole playable range, so octave errors are caught too. */
     private fun detect(pcm: ShortArray, start: Int, window: Int = 2400): Double {
         val maxLag = (SAMPLE_RATE / hz(LOWEST_NOTE - 3)).toInt()
-        val minLag = (SAMPLE_RATE / hz(HIGHEST_NOTE + 3)).toInt()
+        val minLag = (SAMPLE_RATE / hz(HIGHEST_NOTE + 12)).toInt()
         val score = DoubleArray(maxLag + 2) { lag ->
             var cross = 0.0; var a = 0.0; var b = 0.0
             for (i in start until start + window) {
@@ -69,6 +69,13 @@ class AudioTest {
         }
         val loudest = (55..71).sortedByDescending(::energy).take(3).toSet()
         assertEquals(setOf(60, 63, 67), loudest)
+    }
+
+    @Test fun notesAboveTheLastFileAreInTune() {
+        for (instrument in Instrument.entries) for (midi in HIGHEST_NOTE + 1..HIGHEST_NOTE + 9) {
+            val off = centsOff(render(listOf(Note(midi, 0.0, 1.8))) { wav(instrument, it) }, midi, 0.1, 1.2)
+            assertTrue("$instrument ${noteName(midi)} is $off cents off", abs(off) < 6)
+        }
     }
 
     @Test fun detuningIsExact() {

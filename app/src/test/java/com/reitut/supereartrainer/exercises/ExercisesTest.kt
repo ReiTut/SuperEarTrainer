@@ -105,10 +105,16 @@ class ExercisesTest {
     /** A picked note is played, so each choice must sound like its name, and the right one like the question. */
     @Test fun everyNoteToPickHasItsOwnSound() {
         for (mode in Mode.entries) for (level in 1..LEVELS.size) for (q in questions(mode, level)) {
-            if (mode !in listOf(Mode.PITCH, Mode.DEGREES, Mode.MELODY)) { assertTrue("$q", q.sounds.isEmpty()); continue }
-            assertTrue("no sound file: $q", q.sounds.all { it in LOWEST_NOTE..HIGHEST_NOTE })
+            if (mode !in listOf(Mode.PITCH, Mode.INTERVALS, Mode.DEGREES, Mode.MELODY)) { assertTrue("$q", q.sounds.isEmpty()); continue }
+            // Wrong intervals can go above C6, as far as AudioTest listens.
+            val highest = if (mode == Mode.INTERVALS) HIGHEST_NOTE + 9 else HIGHEST_NOTE
+            assertTrue("no sound: $q", q.sounds.all { it in LOWEST_NOTE..highest })
             assertEquals("$q", q.notes.last().midi, q.sounds[q.options.indexOf(q.answer.last())])
-            if (q.keyboard) assertEquals(q.options, q.sounds.map(::noteName)) else {
+            if (mode == Mode.INTERVALS) {
+                val (first, second) = q.notes.map { it.midi }
+                val direction = Integer.signum(second - first)
+                assertEquals("$q", q.options, q.sounds.map { s -> INTERVALS.first { it.semitones[0] == (s - first) * direction }.name })
+            } else if (q.keyboard) assertEquals(q.options, q.sounds.map(::noteName)) else {
                 val degrees = listOf("1", "♭2", "2", "♭3", "3", "4", "♯4", "5", "♭6", "6", "♭7", "7")
                 val tonic = q.notes.filter { it.start == 0.0 }.minOf { it.midi }
                 assertEquals("$q", q.options, q.sounds.map { degrees[(it - tonic).mod(12)] })
