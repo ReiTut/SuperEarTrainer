@@ -40,7 +40,7 @@ internal fun Slots(session: Session) {
             }
             Surface(color = color, shape = MaterialTheme.shapes.small, border = if (n == session.picked.size) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null) {
                 Box(Modifier.defaultMinSize(minWidth = 36.dp, minHeight = 46.dp).padding(horizontal = 3.dp), contentAlignment = Alignment.Center) {
-                    Text(label?.replace("/", "\n") ?: "", textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold,
+                    Text((if (session.question.keyboard) label?.replace("/", "\n") else label) ?: "", textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold,
                         style = MaterialTheme.typography.labelLarge,
                         modifier = Modifier.semantics { contentDescription = "Position ${i + 1}: ${label ?: "empty"}" })
                 }
