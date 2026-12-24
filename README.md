@@ -57,5 +57,5 @@ A release build is signed only when `~/.android/supereartrainer/signing.properti
 
 To publish an update, raise `versionCode` and `versionName` in `app/build.gradle.kts` and build `assembleRelease`. Then create a GitHub release tagged `v` plus the version name, with two files whose names must match the version:
 
-- `SuperEarTrainer-1.0.9.apk`
-- `SuperEarTrainer-1.0.9.apk.sha256`, made with `sha256sum SuperEarTrainer-1.0.9.apk > SuperEarTrainer-1.0.9.apk.sha256`
+- `SuperEarTrainer-1.0.10.apk`
+- `SuperEarTrainer-1.0.10.apk.sha256`, made with `sha256sum SuperEarTrainer-1.0.10.apk > SuperEarTrainer-1.0.10.apk.sha256`
