@@ -9,11 +9,13 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.reitut.supereartrainer.audio.Player
+import com.reitut.supereartrainer.audio.SAMPLE_RATE
 import com.reitut.supereartrainer.data.AppData
 import com.reitut.supereartrainer.data.Store
 import com.reitut.supereartrainer.data.decode
 import com.reitut.supereartrainer.data.encode
 import com.reitut.supereartrainer.exercises.Mode
+import com.reitut.supereartrainer.exercises.Note
 import com.reitut.supereartrainer.exercises.Question
 import com.reitut.supereartrainer.exercises.newQuestion
 import com.reitut.supereartrainer.updates.UpdateState
@@ -91,11 +93,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun next() { session?.let { ask(it.mode) } }
 
-    fun replay() {
-        val question = session?.question ?: return
+    fun replay() { session?.let { play(it.question.notes) } }
+
+    /** Leaves out what comes before [from], in seconds. */
+    private fun play(notes: List<Note>, from: Double = 0.0) {
         playing?.cancel()
         playing = viewModelScope.launch {
-            val pcm = withContext(Dispatchers.Default) { player.prepare(question.notes, data.instrument) }
+            val pcm = withContext(Dispatchers.Default) { player.prepare(notes, data.instrument).let { it.copyOfRange((from * SAMPLE_RATE).toInt(), it.size) } }
             try { player.play(pcm) } catch (e: RuntimeException) {
                 Log.e("SuperEarTrainer", "playback failed", e)
                 message = "The sound could not be played."
@@ -112,6 +116,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val s = session ?: return
         if (s.checked || s.complete) return
         session = s.copy(picked = s.picked + option)
+        s.question.sounds.getOrNull(s.question.options.indexOf(option))?.let {
+            // Mixed after its question, because alone it would be about twice as loud as the notes to compare it with.
+            val end = s.question.notes.maxOf { note -> note.start + note.length } + 0.1
+            play(s.question.notes + Note(it, end, 1.8), from = end)
+        }
         if (s.question.answer.size == 1) check()
     }
 
