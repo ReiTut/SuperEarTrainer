@@ -60,6 +60,8 @@ internal fun interval(level: Int, r: Random): Question {
             1 -> "${chosen.name} down, $highName to $lowName"
             else -> "${chosen.name}, $lowName and $highName"
         },
+        // Each interval from the note that played first, or from the lower one when both played together.
+        sounds = pool.map { if (shape == 1) high - it else low + it },
     )
 }
 

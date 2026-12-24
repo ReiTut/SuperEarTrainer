@@ -1,5 +1,6 @@
 package com.reitut.supereartrainer.audio
 
+import com.reitut.supereartrainer.exercises.HIGHEST_NOTE
 import com.reitut.supereartrainer.exercises.Note
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -26,8 +27,10 @@ fun decodeWav(bytes: ByteArray): ShortArray {
 fun render(notes: List<Note>, sample: (Int) -> ShortArray): ShortArray {
     val mix = FloatArray(((notes.maxOf { it.start + it.length } + RELEASE) * SAMPLE_RATE).toInt() + 1)
     for (note in notes) {
-        val source = sample(note.midi)
-        val speed = 2.0.pow(note.cents / 1200.0)
+        // The files end at C6. Only a wrong pick in Intervals is higher, and that is the C6 file played faster.
+        val file = minOf(note.midi, HIGHEST_NOTE)
+        val source = sample(file)
+        val speed = 2.0.pow((note.midi - file) / 12.0 + note.cents / 1200.0)
         val offset = (note.start * SAMPLE_RATE).toInt()
         val hold = (note.length * SAMPLE_RATE).toInt()
         val fade = (RELEASE * SAMPLE_RATE).toInt()
@@ -35,7 +38,7 @@ fun render(notes: List<Note>, sample: (Int) -> ShortArray): ShortArray {
             val position = i * speed
             val k = position.toInt()
             if (k + 2 >= source.size || offset + i >= mix.size) break
-            val value = if (note.cents == 0) source[k].toFloat() else cubic(source, k, (position - k).toFloat())
+            val value = if (speed == 1.0) source[k].toFloat() else cubic(source, k, (position - k).toFloat())
             val gain = if (i < hold) 1f else (0.5 + 0.5 * cos(PI * (i - hold) / fade)).toFloat()
             mix[offset + i] += value * gain
         }

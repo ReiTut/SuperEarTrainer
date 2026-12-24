@@ -20,7 +20,7 @@ data class Question(
     /** First item of a sequence, shown up front. */
     val given: String? = null,
     val keyboard: Boolean = false,
-    /** The MIDI note of each option, played when it is picked. Empty when the options are not single notes. */
+    /** The MIDI note of each option, played when it is picked. Empty when an option is more than one note, such as a chord. */
     val sounds: List<Int> = emptyList(),
 )
 
