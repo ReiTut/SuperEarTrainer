@@ -10,7 +10,7 @@ import kotlin.random.Random
 
 internal fun pitch(level: Int, r: Random): Question {
     // The first note can be any note. The choices move with it, so a level is equally hard from every start.
-    // They are exact notes and span two octaves at most: more would not fit on the five frets shown.
+    // They are exact notes and span two octaves at most: more would not fit on the five frets the guitar neck uses.
     val first = (if (level < 5) 48..72 else 52..71).random(r)
     val steps = when (level) {
         1 -> listOf(0, 4, 7)
