@@ -9,6 +9,8 @@ Makes the questions. Plain Kotlin, no Android code. Levels are endless: `newQues
 
 Pitch and transcription ask for the exact note: options and answers carry the octave ("E4"), and E3 is wrong when E4 played. Their options may span two octaves at most, because the guitar neck puts them on five neighbouring frets and does not scroll.
 
+Where the options are single notes (pitch, play by ear, transcription), `sounds` holds the MIDI note of each one, and `AppViewModel.pick` plays it. A new exercise with notes to pick must fill it too.
+
 **To change a level:** edit the `level` table in its function and its text in `Mode.kt`.
 **Take care:** `Mode` names are stored in users' data. Renaming one loses its progress.
 

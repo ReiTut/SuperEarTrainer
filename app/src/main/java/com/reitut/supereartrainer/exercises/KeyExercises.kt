@@ -30,6 +30,8 @@ internal fun degree(level: Int, r: Random): Question {
         answer = listOf(DEGREE_NAMES[target]),
         notes = setup + Note(note, start, 1.8),
         reveal = "Note ${DEGREE_NAMES[target]} in ${keyName(tonic, minor)}",
+        // In the octave of the note that played. The highest have no sound file there, so they go one octave down.
+        sounds = pool.map { note - target + it }.map { if (it > HIGHEST_NOTE) it - 12 else it },
     )
 }
 
@@ -106,13 +108,15 @@ internal fun melody(level: Int, r: Random): Question {
     val step = listOf(0.75, 0.7, 0.62, 0.55, 0.48, 0.38)[level - 1]
     val labels = midis.map(::noteName)
     val outside = if (level >= 5) 1 else 0 // chromatic notes can go just past the scale
+    val choices = if (level <= 2) ladder else (ladder.first() - outside..ladder.last() + outside).toList()
     return Question(
         prompt = "${keyName(tonic, minor)}. Which notes follow?",
-        options = (if (level <= 2) ladder else (ladder.first() - outside..ladder.last() + outside).toList()).map(::noteName),
+        options = choices.map(::noteName),
         answer = labels.drop(1),
         notes = setup + midis.mapIndexed { i, m -> Note(m, start + i * step, if (i == midis.lastIndex) 1.2 else step) },
         reveal = "The melody was ${labels.joinToString("  ")}",
         given = labels.first(),
         keyboard = true,
+        sounds = choices,
     )
 }

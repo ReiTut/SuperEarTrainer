@@ -20,6 +20,8 @@ data class Question(
     /** First item of a sequence, shown up front. */
     val given: String? = null,
     val keyboard: Boolean = false,
+    /** The MIDI note of each option, played when it is picked. Empty when the options are not single notes. */
+    val sounds: List<Int> = emptyList(),
 )
 
 fun newQuestion(mode: Mode, level: Int, previous: Question? = null, random: Random = Random): Question {
