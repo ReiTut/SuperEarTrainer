@@ -22,8 +22,8 @@ android {
         targetSdk = 36
         // -PtestVersion=0.9.0 builds an "old" app for testing the updater.
         val testVersion = providers.gradleProperty("testVersion").orNull
-        versionCode = if (testVersion != null) 1 else 10006
-        versionName = testVersion ?: "1.0.6"
+        versionCode = if (testVersion != null) 1 else 10007
+        versionName = testVersion ?: "1.0.7"
     }
     buildFeatures { compose = true; buildConfig = true }
     if (signing != null) {
